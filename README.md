@@ -1,5 +1,7 @@
 # LLM Bank support
 
+**[Try the live demo](https://llm-bank-support.streamlit.app/)** · Try asking “What can you help with?” The app may take a moment to wake up after inactivity.
+
 A Streamlit demo for fictional card support questions. Chat and terminal evaluation call the same [Groq client](chatbot.py) with `openai/gpt-oss-20b`. The goal is to measure how changes to the chatbot affect answers while keeping the model, generation settings and test questions fixed.
 
 **Use fictional examples only.** This independent demo has no bank affiliation or account access. Groq receives your question and up to ten prior messages. Answers may be incorrect. Never share personal information, passwords or card numbers.
