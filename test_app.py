@@ -1,21 +1,24 @@
 import io
 import json
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import call, patch
 from streamlit.testing.v1 import AppTest
-import baseline
 import chatbot
+import evaluate
 
 ROOT = Path(__file__).parent
 
 
-class TestBaseline(unittest.TestCase):
+class TestChat(unittest.TestCase):
     @patch("chatbot.urlopen")
     def test_chat(self, mock):
         mock.side_effect = lambda *args, **kwargs: io.BytesIO(b'{"message":{"content":"Demo reply"}}')
         app = AppTest.from_file(str(ROOT / "app.py")).run()
+        self.assertFalse(app.toggle)
+        self.assertEqual([b.label for b in app.button], ["New chat"])
         for q in ("What is a dispute?", "How long?"):
             app.chat_input[0].set_value(q).run()
             self.assertFalse(app.exception)
@@ -34,31 +37,56 @@ class TestBaseline(unittest.TestCase):
         self.assertIn("Ollama", app.error[0].value)
         self.assertEqual(app.session_state["messages"], [])
 
-    @patch("baseline.answer", return_value="Demo reply")
-    def test_evaluation(self, mock):
-        cases = json.loads((ROOT / "eval/cases.json").read_text())
-        self.assertEqual(len(cases), 8)
-        with TemporaryDirectory() as folder, patch.object(baseline, "RESULTS", Path(folder)):
-            app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=20).run()
-            app.toggle[0].set_value(True).run()
-            app.text_input[0].set_value("baseline")
-            app.button[0].click().run()
-            self.assertEqual(mock.call_args_list, [
-                call([{"role": "user", "content": c["question"]}]) for c in cases
-            ])
-            for grade in app.radio:
-                grade.set_value("Pass")
-            app.button[1].click().run()
-            self.assertFalse(app.exception)
-            self.assertEqual(app.dataframe[0].value["Score"].tolist(), ["8/8"])
-            with self.assertRaises(ValueError):
-                baseline.run("baseline")
-            app.text_input[0].set_value("next")
-            app.button[0].click().run()
-            self.assertEqual(app.selectbox[0].value, "next")
-            self.assertEqual(len(app.radio), 8)
-            self.assertEqual(app.dataframe[0].value["Score"].tolist(), ["8/8", "Needs review"])
-            for grade in app.radio:
-                grade.set_value("Fail")
-            app.button[1].click().run()
-            self.assertEqual(app.dataframe[0].value["Change vs baseline"].tolist(), ["—", "-8"])
+
+class TestEvaluation(unittest.TestCase):
+    def setUp(self):
+        folder = TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.results = Path(folder.name)
+        self.enterContext(patch.object(evaluate, "RESULTS", self.results))
+        self.model = self.enterContext(patch("evaluate.answer", return_value="Demo reply"))
+        self.output = self.enterContext(redirect_stdout(io.StringIO()))
+
+    def test_run(self):
+        cases = evaluate.read(evaluate.CASES)
+        evaluate.main([])
+        self.assertEqual(self.model.call_args_list, [
+            call([{"role": "user", "content": c["question"]}]) for c in cases
+        ])
+        baseline = self.results / "baseline.json"
+        original = baseline.read_bytes()
+        with self.assertRaisesRegex(SystemExit, "already exists"):
+            evaluate.main(["baseline"])
+        evaluate.main([])
+        self.assertEqual(len(list(self.results.glob("run-*.json"))), 1)
+        self.assertEqual(baseline.read_bytes(), original)
+
+    def test_review_and_compare(self):
+        for name, grade in [("baseline", "p"), ("next", "f")]:
+            evaluate.main([name])
+            with patch("builtins.input", return_value=grade):
+                evaluate.main(["--review", name])
+        self.model.reset_mock()
+        with patch("builtins.input", side_effect=AssertionError("Already graded")):
+            evaluate.main(["--review", "baseline"])
+        with redirect_stdout(io.StringIO()) as summary:
+            evaluate.main(["--compare"])
+        self.assertRegex(summary.getvalue(), r"baseline\s+8/8")
+        self.assertRegex(summary.getvalue(), r"next\s+0/8\s+-8")
+        self.model.assert_not_called()
+
+    def test_cancel_review(self):
+        evaluate.main(["trial"])
+        with patch("builtins.input", side_effect=["p", EOFError()]):
+            with self.assertRaisesRegex(SystemExit, "Cancelled"):
+                evaluate.main(["--review", "trial"])
+        self.assertTrue((self.results / "trial.json").exists())
+        self.assertFalse((self.results / "scores/trial.json").exists())
+        evaluate.main(["--compare"])
+        self.assertIn("Needs review", self.output.getvalue())
+
+    def test_model_failure(self):
+        self.model.side_effect = ["first answer", RuntimeError("offline")]
+        with self.assertRaisesRegex(SystemExit, "offline"):
+            evaluate.main(["trial"])
+        self.assertFalse((self.results / "trial.json").exists())
