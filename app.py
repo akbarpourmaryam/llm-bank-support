@@ -7,11 +7,8 @@ from chatbot import MODEL, answer, api_key
 st.set_page_config(page_title="Card support demo", page_icon="💬")
 st.title("Card support")
 st.caption(f"Independent demo · Groq · `{MODEL}` · No account access")
-st.info("For a real suspected unauthorized charge, contact your bank immediately. "
-        "[Report fraud to Chase](https://www.chase.com/digital/resources/privacy-security/security/report-fraud)")
-st.info("Use fictional examples only. Never share card numbers, passwords or personal "
-        "information, even if asked. Answers can be wrong. Your question and up to "
-        "10 previous messages are sent to Groq.")
+st.info("**This demo is under development.** Don’t rely on it for financial decisions.")
+st.caption("Use fictional details only. Groq receives your question and up to 10 prior messages.")
 
 try:
     api_key()

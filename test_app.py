@@ -28,7 +28,10 @@ class TestChat(unittest.TestCase):
     def test_chat(self):
         app = AppTest.from_file(str(ROOT / "app.py")).run()
         self.assertFalse(app.toggle)
-        self.assertIn("contact your bank immediately", app.info[0].value)
+        self.assertEqual(len(app.info), 1)
+        self.assertIn("under development", app.info[0].value)
+        self.assertIn("financial decisions", app.info[0].value)
+        self.assertTrue(any("Groq receives" in item.value for item in app.caption))
         self.assertEqual([b.label for b in app.button], ["New chat"])
         for q in ("What is a dispute?", "How long?"):
             app.chat_input[0].set_value(q).run()
