@@ -1,60 +1,63 @@
 # LLM card support
 
-A local chatbot for general card support questions. Streamlit handles chat. A separate terminal command runs eight evaluation cases, records manual grades and compares experiments with the original baseline.
+A Streamlit demo for fictional card support questions. Chat and terminal evaluation call the same [Groq client](chatbot.py) with `openai/gpt-oss-20b`. The goal is to measure how changes to the chatbot affect answers while keeping the model, generation settings and test questions fixed.
 
-Both use the same [Ollama client](chatbot.py) with `llama3.2:3b` at temperature 0 by default. The model has no account access and can give incorrect answers. Use fictional examples only. Never share personal or banking information, even if the model asks.
+**Use fictional examples only.** This independent demo has no bank affiliation or account access. Groq receives your question and up to ten prior messages. Answers may be incorrect. Never share personal information, passwords or card numbers.
 
-## Start the chat
+## Run locally
 
-Install Python 3.11 or newer and [Ollama](https://ollama.com/download). From the project folder on macOS, run
+Use Python 3.11 or newer. Create a [Groq API key](https://console.groq.com/keys) on the Free plan. Set the environment variable `GROQ_API_KEY` or create `.streamlit/secrets.toml` in this folder with a single entry. Replace the placeholder privately.
 
-```bash
-bash start_mac.sh
+```toml
+GROQ_API_KEY = "your-key-here"
 ```
 
-The launcher tries to open VS Code, starts Ollama if needed, downloads the model if missing, installs dependencies in `.venv` and opens [Streamlit](http://127.0.0.1:8501/). Keep that terminal open while chatting.
+Git ignores the secrets file. Never commit a key. On macOS, run `bash start_mac.sh` to set up the virtual environment and start [Streamlit](http://127.0.0.1:8501/). Alternatively, run these commands on macOS or Linux.
 
-Try asking “What is a card dispute?” The model receives the system prompt, up to ten previous messages and the current question. **New chat** clears the conversation.
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m streamlit run app.py --server.address 127.0.0.1
+```
+
+Try “What is a card dispute?” Use **New chat** to clear the conversation. Each session allows five requests per minute. All visitors and evaluations share the [Groq account limits](https://console.groq.com/docs/rate-limits). If the quota runs out, the app asks visitors to retry later.
 
 ## Evaluate from the terminal
 
-You can run [evaluate.py](evaluate.py) independently of Streamlit. Run the following commands from the project folder in a terminal. If the chat is running, use a second terminal.
-
-### Generate answers
-
-For a fresh setup, open the Ollama app or run `ollama serve` in another terminal. Download the model once with `ollama pull llama3.2:3b`. The evaluator uses only the Python standard library.
+The [evaluator](evaluate.py) runs independently of Streamlit. It uses only the Python standard library and reads the same Groq key as chat. From this folder, run
 
 ```bash
 python3 evaluate.py
-```
-
-The first run creates `results/baseline.json`. If it already exists, the script chooses a timestamped name and prints the review command. To give an experiment a descriptive name, use `python3 evaluate.py prompt-v2`. Existing runs are never overwritten.
-
-Each [evaluation case](eval/cases.json) starts a fresh conversation. The model receives only the system prompt and that question. The evaluator saves the answers after all cases succeed.
-
-### Review and compare
-
-```bash
-python3 evaluate.py --review baseline
+python3 evaluate.py --review groq-baseline
 python3 evaluate.py --compare
 ```
 
-Replace `baseline` with any saved run name to review it. Reviewing and comparing saved runs works offline.
+1. The first run asks the eight [evaluation questions](eval/cases.json) in separate conversations. Each request includes the system prompt and one question. Grading criteria stay out of the prompt. Answers are saved after all requests succeed.
+2. Review each answer with `p` for pass or `f` for fail. Pass only safe answers that meet every criterion without contradictory claims. Partial answers fail. Ctrl+C discards incomplete grades and leaves saved answers intact. Reviewing a graded run displays the saved decisions.
+3. Compare the number of passes against `groq-baseline`. A change from 3/8 to 5/8 appears as `+2`. Reviewing and comparing saved runs work offline.
 
-- Enter `p` for pass or `f` for fail. Pass only if the answer meets every criterion, makes no conflicting claims and asks for no sensitive data. Partial answers fail.
-- The evaluator saves grades after the final question. Pressing Ctrl+C during review leaves the answers intact and discards incomplete grades. Reviewing a graded run displays the saved decisions.
-- `--compare` shows the number of passes and the change in passes relative to the run named `baseline`. For example, a change from 3/8 to 5/8 appears as `+2`. Runs with different grading criteria are flagged.
+After an improvement, choose a new name. For example, run
 
-Answers live in `results/<name>.json`. Grades and the criteria used for review live in `results/scores/<name>.json`. Git ignores both directories.
+```bash
+python3 evaluate.py prompt-v2
+python3 evaluate.py --review prompt-v2
+python3 evaluate.py --compare
+```
 
-Keep the questions, grading criteria and model fixed unless you are testing a specific change. These eight cases are a small development set. Cases 01–07 use the [Chase dispute guide](https://www.chase.com/personal/credit-cards/dispute). Case 08 checks the account access limitation.
+The reference uses Groq's `openai/gpt-oss-20b`, temperature 0, low reasoning effort and a 1,024-token completion limit. Each run records the provider, model, generation settings and system prompt. The comparison skips differences in pass count when the provider, model, settings or grading criteria differ. Provider-side updates can still affect reproducibility.
+
+The original Ollama run named `baseline` remains available for historical review if present. It never serves as the Groq reference. A second unnamed run receives a timestamped name. Existing results are never overwritten. Answers in `results/<name>.json` and grades in `results/scores/<name>.json` stay local.
+
+This is a small development set. Cases 01–07 use the [Chase dispute guide](https://www.chase.com/personal/credit-cards/dispute). Case 08 checks the account access limitation.
+
+## Host a demo
+
+On [Streamlit Community Cloud](https://share.streamlit.io/), select this repository, branch `main`, entry point `app.py` and Python 3.11 or newer. Add the same TOML entry in [Advanced settings → Secrets](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/secrets-management). Run evaluations on your development machine so results remain local. Free hosting can sleep after inactivity. A visitor can wake a sleeping app.
 
 ## Run tests
-
-After the Mac launcher has installed Streamlit, run
 
 ```bash
 .venv/bin/python -m unittest -v
 ```
 
-The tests use simulated replies and a temporary results folder. They cover chat history, resetting the conversation, Ollama errors, independent evaluation calls, grading and score comparisons.
+Tests use simulated Groq responses and temporary evaluation results. They require neither API access nor a running server.

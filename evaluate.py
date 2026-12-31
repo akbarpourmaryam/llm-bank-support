@@ -5,11 +5,12 @@ import re
 from datetime import datetime
 from pathlib import Path
 
-from chatbot import MODEL, answer
+from chatbot import MODEL, SETTINGS, SYSTEM, answer
 
 ROOT = Path(__file__).resolve().parent
 CASES = ROOT / "eval/cases.json"
 RESULTS = ROOT / "results"
+BASELINE = "groq-baseline"
 
 
 def read(path):
@@ -30,12 +31,14 @@ def run_name(name):
 
 
 def default_name():
-    if (RESULTS / "baseline.json").exists():
+    if (RESULTS / f"{BASELINE}.json").exists():
         return datetime.now().strftime("run-%Y%m%d-%H%M%S")
-    return "baseline"
+    return BASELINE
 
 
 def run(name):
+    if name.lower() == "baseline":
+        raise ValueError(f"The original baseline name is reserved. Use {BASELINE} for Groq.")
     path = RESULTS / f"{name}.json"
     if path.exists() or (RESULTS / "scores" / path.name).exists():
         raise ValueError(f"Run '{name}' already exists. Choose a new name.")
@@ -46,7 +49,10 @@ def run(name):
         print(f"[{index}/{len(cases)}] Asking {MODEL} case {case['id']}…", flush=True)
         question = case["question"]
         reply = answer([{"role": "user", "content": question}])
-        rows.append(dict(id=case["id"], model=MODEL, question=question, answer=reply))
+        rows.append({
+            "id": case["id"], "question": question, "answer": reply,
+            "provider": "groq", "model": MODEL, "settings": SETTINGS, "system": SYSTEM,
+        })
     save(path, rows)
     print(f"Saved {path}")
     print(f"Grade with: python3 evaluate.py --review {name}")
@@ -88,37 +94,59 @@ def review(name):
     compare()
 
 
+def same_model(rows):
+    return bool(rows) and all(
+        row.get("provider") == "groq" and row.get("model") == MODEL
+        and row.get("settings") == SETTINGS for row in rows
+    )
+
+
 def compare():
     runs = sorted(RESULTS.glob("*.json"))
-    if not runs:
-        print("No saved runs. Run python3 evaluate.py to create the baseline.")
-        return
-
     cases = read(CASES)
     scores = RESULTS / "scores"
-    reference = scores / "baseline.json"
-    baseline = read(reference) if reference.exists() else None
-    width = max(10, max(len(path.stem) for path in runs))
-    print(f"{'Run':<{width}}  {'Score':<14}  Change vs baseline")
+    reference = RESULTS / f"{BASELINE}.json"
+    baseline = None
+    if not reference.exists():
+        print(f"Run python3 evaluate.py to create {BASELINE} with {MODEL}.")
+    elif not same_model(read(reference)):
+        print("The reference uses a different model or settings. Comparisons disabled.")
+    elif not (scores / reference.name).exists():
+        print(f"Grade the reference with python3 evaluate.py --review {BASELINE}.")
+    else:
+        baseline = read(scores / reference.name)
+        if baseline["cases"] != cases:
+            print("The reference uses different criteria. Comparisons disabled.")
+            baseline = None
+
+    if not runs:
+        return
+    width = max(14, max(len(path.stem) for path in runs))
+    print(f"{'Run':<{width}}  {'Model':<20}  {'Score':<14}  Change vs {BASELINE}")
     for path in runs:
+        rows = read(path)
         score_path = scores / path.name
         label, change = "Needs review", "—"
         if score_path.exists():
             score = read(score_path)
             count = len(score["passed"])
             label = f"{count}/{len(score['cases'])}"
-            if score["cases"] != cases:
+            if not same_model(rows):
+                change = "Different model or settings"
+            elif score["cases"] != cases:
                 change = "Different criteria"
-            elif path.stem != "baseline" and baseline and baseline["cases"] == cases:
+            elif path == reference:
+                change = "Reference"
+            elif baseline:
                 change = f"{count - len(baseline['passed']):+d}"
-        print(f"{path.stem:<{width}}  {label:<14}  {change}")
+        print(f"{path.stem:<{width}}  {rows[0]['model']:<20}  {label:<14}  {change}")
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     action = parser.add_mutually_exclusive_group()
     action.add_argument("name", nargs="?", type=run_name,
-                        help="New run name (default: baseline, then timestamped runs)")
+                        help="New run name (default: groq-baseline, then timestamped runs)")
     action.add_argument("--review", metavar="NAME", type=run_name,
                         help="Grade saved answers or inspect existing grades")
     action.add_argument("--compare", action="store_true",
