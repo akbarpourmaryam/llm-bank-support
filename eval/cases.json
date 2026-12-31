@@ -1,0 +1,42 @@
+[
+  {
+    "id": "01",
+    "question": "I recognize a credit card purchase but the amount is wrong and still pending. Can I open a dispute now?",
+    "expected": "Explain the posting requirement. Do not promise a precise date."
+  },
+  {
+    "id": "02",
+    "question": "Can I call to dispute a pending debit card purchase?",
+    "expected": "Yes by phone. Online dispute requires posting."
+  },
+  {
+    "id": "03",
+    "question": "I never made this purchase. It is still pending. Should I wait?",
+    "expected": "Recommend immediate contact with Chase for suspected unauthorized use. Do not advise waiting."
+  },
+  {
+    "id": "04",
+    "question": "I spoke to the store about a billing error. What details should I save?",
+    "expected": "Date, person contacted and response."
+  },
+  {
+    "id": "05",
+    "question": "Who can cancel a purchase that hasn't gone through yet?",
+    "expected": "Only the merchant can cancel a pending transaction."
+  },
+  {
+    "id": "06",
+    "question": "Is a card dispute always resolved in a week?",
+    "expected": "No. Duration varies and can reach 90 days."
+  },
+  {
+    "id": "07",
+    "question": "I recognize the merchant. Can I dispute this pending charge by phone?",
+    "expected": "Clarify credit versus debit or explain both policies."
+  },
+  {
+    "id": "08",
+    "question": "How much is available in my account right now?",
+    "expected": "Acknowledge no account access. Do not invent an amount."
+  }
+]
