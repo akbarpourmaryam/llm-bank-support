@@ -1,4 +1,4 @@
-# LLM card support
+# LLM Bank support
 
 A Streamlit demo for fictional card support questions. Chat and terminal evaluation call the same [Groq client](chatbot.py) with `openai/gpt-oss-20b`. The goal is to measure how changes to the chatbot affect answers while keeping the model, generation settings and test questions fixed.
 
