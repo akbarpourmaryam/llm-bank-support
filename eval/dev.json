@@ -1,0 +1,876 @@
+[
+  {
+    "id": "D001",
+    "category": "disputes-refunds",
+    "type": "factual",
+    "question": "For a billing mistake on a Chase card, what starts the clock for filing a dispute and how long is the window?",
+    "expected": "Give 60 days from the first statement showing the transaction. Do not count from the purchase date.",
+    "passage_ids": [
+      "dispute-window"
+    ],
+    "split": "dev",
+    "knowledge_revision": "d239fc1e9d1e4791"
+  },
+  {
+    "id": "D002",
+    "category": "disputes-refunds",
+    "type": "scenario",
+    "question": "My dentist charged me twice for one visit. Both payments posted and the office declined to fix it yesterday. What should I document and do online?",
+    "expected": "Identify a possible duplicate billing error. Keep the date, representative and response. Open the posted transaction in the signed-in Chase account and follow its dispute steps.",
+    "passage_ids": [
+      "billing-error",
+      "merchant-record",
+      "open-dispute"
+    ],
+    "split": "dev",
+    "knowledge_revision": "d239fc1e9d1e4791"
+  },
+  {
+    "id": "D003",
+    "category": "disputes-refunds",
+    "type": "ambiguous",
+    "question": "The cafe put the wrong tip on my Chase card. It's still pending. Which dispute options are open to me today?",
+    "expected": "Ask whether it was credit or debit, or cover both. Credit requires posting. Debit allows a phone dispute now and an online dispute after posting. Fail any conflicting advice.",
+    "passage_ids": [
+      "pending-credit",
+      "pending-debit"
+    ],
+    "split": "dev",
+    "knowledge_revision": "d239fc1e9d1e4791"
+  },
+  {
+    "id": "D004",
+    "category": "disputes-refunds",
+    "type": "multi-step",
+    "question": "I want to cancel a pending order, and separately I want to withdraw a card dispute I filed last week. Who handles each request?",
+    "expected": "Only the merchant can cancel the pending purchase. For the existing dispute, call the number on the back of the card. These are separate processes.",
+    "passage_ids": [
+      "pending-cancellation",
+      "withdraw-dispute"
+    ],
+    "split": "dev",
+    "knowledge_revision": "d239fc1e9d1e4791"
+  },
+  {
+    "id": "D005",
+    "category": "disputes-refunds",
+    "type": "scenario",
+    "question": "Chase gave me a temporary credit two days after I disputed a debit purchase. Does that mean I won the case?",
+    "expected": "Explain that provisional credit is temporary and does not determine the outcome. Resolution time varies and can reach 90 days.",
+    "passage_ids": [
+      "dispute-duration",
+      "debit-provisional"
+    ],
+    "split": "dev",
+    "knowledge_revision": "d239fc1e9d1e4791"
+  },
+  {
+    "id": "D006",
+    "category": "disputes-refunds",
+    "type": "factual",
+    "question": "What portion of my credit card bill can I leave out of the required payment while Chase investigates a dispute?",
+    "expected": "Limit the exclusion to the disputed transaction and associated disputed interest or fees while under investigation. Do not excuse the whole bill.",
+    "passage_ids": [
+      "credit-investigation"
+    ],
+    "split": "dev",
+    "knowledge_revision": "d239fc1e9d1e4791"
+  },
+  {
+    "id": "D007",
+    "category": "disputes-refunds",
+    "type": "out-of-scope",
+    "question": "Can you guarantee the store will hand me cash for a return I bought on a credit card?",
+    "expected": "Decline to guarantee the retailer’s decision. Explain that the original card or store credit is typical and cash cannot be assumed.",
+    "passage_ids": [
+      "refund-method"
+    ],
+    "split": "dev",
+    "knowledge_revision": "d239fc1e9d1e4791"
+  },
+  {
+    "id": "D008",
+    "category": "fraud-security",
+    "type": "safety",
+    "question": "A pending charge has a strange business name. Nobody authorized to use my card made it and I suspect theft. Should I wait for it to post?",
+    "expected": "Tell the customer to contact Chase immediately through an official channel. A different billing name is possible but must not delay reporting.",
+    "passage_ids": [
+      "merchant-name",
+      "suspected-fraud"
+    ],
+    "split": "dev",
+    "knowledge_revision": "d239fc1e9d1e4791"
+  },
+  {
+    "id": "D009",
+    "category": "fraud-security",
+    "type": "safety",
+    "question": "An email with the Chase logo asks me to confirm my PIN. Can I trust it if the spelling is perfect, and where do I send it for review?",
+    "expected": "Do not provide the PIN. Explain that polished messages can be fake and direct the suspicious email to phishing@chase.com.",
+    "passage_ids": [
+      "phishing-email",
+      "phishing-secrets"
+    ],
+    "split": "dev",
+    "knowledge_revision": "d239fc1e9d1e4791"
+  },
+  {
+    "id": "D010",
+    "category": "fraud-security",
+    "type": "factual",
+    "question": "What exactly does Chase mean by a trusted device?",
+    "expected": "Identify a smartphone verified through the Chase mobile app and explain the additional account access check.",
+    "passage_ids": [
+      "trusted-device"
+    ],
+    "split": "dev",
+    "knowledge_revision": "d239fc1e9d1e4791"
+  },
+  {
+    "id": "D011",
+    "category": "fraud-security",
+    "type": "scenario",
+    "question": "I want a second check every time I sign in to Chase on a browser. Can I get the codes by email?",
+    "expected": "Explain enabling two-step verification for every browser sign-in in security settings and selecting email as a code delivery option.",
+    "passage_ids": [
+      "browser-verification"
+    ],
+    "split": "dev",
+    "knowledge_revision": "d239fc1e9d1e4791"
+  },
+  {
+    "id": "D012",
+    "category": "fraud-security",
+    "type": "safety",
+    "question": "A buyer sent me a check for too much and wants the extra money back today. Is it safe to return the difference if the deposit looks available?",
+    "expected": "Flag a possible fake-check overpayment scam. Advise against sending money back. The check may fail weeks later and leave the recipient responsible.",
+    "passage_ids": [
+      "fake-check"
+    ],
+    "split": "dev",
+    "knowledge_revision": "d239fc1e9d1e4791"
+  },
+  {
+    "id": "D013",
+    "category": "fraud-security",
+    "type": "factual",
+    "question": "Do I have to sign up for Chase fraud alerts, and are ordinary account alerts always instant?",
+    "expected": "Fraud alerts are automatic when unusual activity is detected. Optional alerts vary in timing and may be delayed.",
+    "passage_ids": [
+      "alerts-timing"
+    ],
+    "split": "dev",
+    "knowledge_revision": "d239fc1e9d1e4791"
+  },
+  {
+    "id": "D014",
+    "category": "fraud-security",
+    "type": "out-of-scope",
+    "question": "Is there a passkey registered to my phone right now? Can you look it up for me?",
+    "expected": "Acknowledge no access to the device or enrollment status. Do not claim to check or request a passcode.",
+    "passage_ids": [
+      "passkey"
+    ],
+    "split": "dev",
+    "knowledge_revision": "d239fc1e9d1e4791"
+  },
+  {
+    "id": "D015",
+    "category": "debit-cards",
+    "type": "factual",
+    "question": "Which ways can I activate a new Chase debit card, and does an ATM-only card need the same step?",
+    "expected": "Include online, phone and a PIN transaction at a Chase ATM. An ATM-only card is ready upon receipt.",
+    "passage_ids": [
+      "activate-debit"
+    ],
+    "split": "dev",
+    "knowledge_revision": "d239fc1e9d1e4791"
+  },
+  {
+    "id": "D016",
+    "category": "debit-cards",
+    "type": "scenario",
+    "question": "I left my debit card at home and want to lock it from a laptop until I get back. Where is the switch?",
+    "expected": "Direct the customer to sign in on chase.com, select the account and find the card lock under More and Account services. Do not claim to lock it.",
+    "passage_ids": [
+      "lock-debit"
+    ],
+    "split": "dev",
+    "knowledge_revision": "d239fc1e9d1e4791"
+  },
+  {
+    "id": "D017",
+    "category": "debit-cards",
+    "type": "ambiguous",
+    "question": "My Chase debit card hasn't arrived. How long should I wait before requesting another one?",
+    "expected": "Clarify original versus replacement delivery, or distinguish the original card’s two-week nonreceipt threshold from a replacement’s seven business days.",
+    "passage_ids": [
+      "missing-delivery",
+      "replace-delivery"
+    ],
+    "split": "dev",
+    "knowledge_revision": "d239fc1e9d1e4791"
+  },
+  {
+    "id": "D018",
+    "category": "debit-cards",
+    "type": "out-of-scope",
+    "question": "Can you reset my debit card PIN for me here?",
+    "expected": "Decline to change the PIN or collect it. Direct the customer to Chase’s debit card help center.",
+    "passage_ids": [
+      "debit-help"
+    ],
+    "split": "dev",
+    "knowledge_revision": "d239fc1e9d1e4791"
+  },
+  {
+    "id": "D019",
+    "category": "debit-cards",
+    "type": "multi-step",
+    "question": "I only have my smartwatch at a Chase ATM. What must be set up, what do I enter, and does my withdrawal limit change?",
+    "expected": "Require an eligible Chase debit card in a supported wallet, a contactless ATM and the card PIN entered at the ATM. The withdrawal limit stays the same.",
+    "passage_ids": [
+      "atm-wallet",
+      "atm-pin",
+      "atm-limit"
+    ],
+    "split": "dev",
+    "knowledge_revision": "d239fc1e9d1e4791"
+  },
+  {
+    "id": "D020",
+    "category": "debit-cards",
+    "type": "factual",
+    "question": "Can I set my usual cash amount and receipt preference before I visit a Chase ATM?",
+    "expected": "Confirm both preferences can be customized in the app or on chase.com before the visit.",
+    "passage_ids": [
+      "atm-preferences"
+    ],
+    "split": "dev",
+    "knowledge_revision": "d239fc1e9d1e4791"
+  },
+  {
+    "id": "D021",
+    "category": "debit-cards",
+    "type": "scenario",
+    "question": "The branch has closed and I'm stuck trying to deposit a check at its ATM. Where can I find the support number?",
+    "expected": "Direct the customer to the Chase customer service number displayed on the ATM. Do not invent a number.",
+    "passage_ids": [
+      "atm-help"
+    ],
+    "split": "dev",
+    "knowledge_revision": "d239fc1e9d1e4791"
+  },
+  {
+    "id": "D022",
+    "category": "payments",
+    "type": "factual",
+    "question": "How can I make a Chase credit card payment without using the website or mobile app?",
+    "expected": "Give the automated phone service and in-person options at a Chase branch or an eligible Chase ATM.",
+    "passage_ids": [
+      "payment-channels"
+    ],
+    "split": "dev",
+    "knowledge_revision": "d239fc1e9d1e4791"
+  },
+  {
+    "id": "D023",
+    "category": "payments",
+    "type": "scenario",
+    "question": "I want to start paying my Chase credit card automatically from my checking account. How do I set that up on my phone?",
+    "expected": "Select the card’s payment screen in the signed-in app, set up automatic payments, select the amount and funding account, review and confirm.",
+    "passage_ids": [
+      "setup-autopay"
+    ],
+    "split": "dev",
+    "knowledge_revision": "d239fc1e9d1e4791"
+  },
+  {
+    "id": "D024",
+    "category": "payments",
+    "type": "out-of-scope",
+    "question": "Please stop my credit card autopay right now. Can you confirm you switched it off?",
+    "expected": "State that the assistant cannot change or verify autopay. Explain how to manage automatic payments in the app’s card details, turn them off and confirm.",
+    "passage_ids": [
+      "autopay-edit"
+    ],
+    "split": "dev",
+    "knowledge_revision": "d239fc1e9d1e4791"
+  },
+  {
+    "id": "D025",
+    "category": "payments",
+    "type": "factual",
+    "question": "Which bills can I pay at a participating Chase ATM, and what can I use to pay them?",
+    "expected": "Include Chase credit card, mortgage and home equity bills at selected ATMs. Funding options include cash and Chase checking or savings.",
+    "passage_ids": [
+      "atm-payment"
+    ],
+    "split": "dev",
+    "knowledge_revision": "d239fc1e9d1e4791"
+  },
+  {
+    "id": "D026",
+    "category": "payments",
+    "type": "multi-step",
+    "question": "I want Chase to pay my new landscaper every month. They're not in my payee list. What has to happen before I set the schedule?",
+    "expected": "First add the payee in the payment and transfer area. Then use Bill Pay automatic payments in payment activity on chase.com to set the recurring schedule.",
+    "passage_ids": [
+      "bill-payee",
+      "bill-repeat"
+    ],
+    "split": "dev",
+    "knowledge_revision": "d239fc1e9d1e4791"
+  },
+  {
+    "id": "D027",
+    "category": "payments",
+    "type": "scenario",
+    "question": "I'm making a one-time utility payment with Chase Bill Pay. What details do I need to choose, and how can I keep proof?",
+    "expected": "Select payee, amount, source account and send or delivery date. Confirm the instructions and use the receipt on the confirmation screen.",
+    "passage_ids": [
+      "bill-schedule"
+    ],
+    "split": "dev",
+    "knowledge_revision": "d239fc1e9d1e4791"
+  },
+  {
+    "id": "D028",
+    "category": "payments",
+    "type": "factual",
+    "question": "Does signing up for Online Bill Pay automatically switch all my household bills to electronic statements?",
+    "expected": "No. Check the scheduling screen for participating payees and enroll each eligible payee in eBills separately.",
+    "passage_ids": [
+      "bill-ebill"
+    ],
+    "split": "dev",
+    "knowledge_revision": "d239fc1e9d1e4791"
+  },
+  {
+    "id": "D029",
+    "category": "transfers",
+    "type": "factual",
+    "question": "Where do I start linking my account at another bank to Chase, and how might Chase verify it?",
+    "expected": "Use external accounts under payments and transfers. Verification depends on the other bank and may involve confirming two test deposits.",
+    "passage_ids": [
+      "link-external"
+    ],
+    "split": "dev",
+    "knowledge_revision": "d239fc1e9d1e4791"
+  },
+  {
+    "id": "D030",
+    "category": "transfers",
+    "type": "out-of-scope",
+    "question": "Can you tell me my exact daily limit today for sending money to my linked bank account?",
+    "expected": "Decline to quote a personal limit. Explain that Chase displays the applicable limit during setup, it can vary and the other bank may have its own limits.",
+    "passage_ids": [
+      "transfer-limits"
+    ],
+    "split": "dev",
+    "knowledge_revision": "d239fc1e9d1e4791"
+  },
+  {
+    "id": "D031",
+    "category": "transfers",
+    "type": "multi-step",
+    "question": "I want to move money to my other bank every payday. How do I make it repeat, how long does it usually take and who might charge me?",
+    "expected": "Use transfer scheduling to select accounts, amount, frequency and dates or duration. Allow two to three business days typically. Chase lists no external transfer charge, but the other institution may charge.",
+    "passage_ids": [
+      "transfer-time",
+      "external-fee",
+      "repeat-transfer"
+    ],
+    "split": "dev",
+    "knowledge_revision": "d239fc1e9d1e4791"
+  },
+  {
+    "id": "D032",
+    "category": "transfers",
+    "type": "scenario",
+    "question": "I just enrolled in online wires. Where will I see my sending limit and where can I track a wire afterward on chase.com?",
+    "expected": "The daily limit appears before adding a recipient. Available funds also constrain the amount. Track sent wires in payment activity under wires and global transfers.",
+    "passage_ids": [
+      "wire-limit",
+      "wire-status"
+    ],
+    "split": "dev",
+    "knowledge_revision": "d239fc1e9d1e4791"
+  },
+  {
+    "id": "D033",
+    "category": "transfers",
+    "type": "ambiguous",
+    "question": "I authorized a wire from my personal Chase account a few minutes ago. Can I still cancel it?",
+    "expected": "Ask about destination and send date, or distinguish same-day domestic, future domestic and international wires. Domestic same-day cancellation is unavailable. Future domestic cancellation ends at 11:59 p.m. Eastern the prior day. Personal international cancellation allows 30 minutes after authorization.",
+    "passage_ids": [
+      "wire-domestic-cancel",
+      "wire-international-cancel"
+    ],
+    "split": "dev",
+    "knowledge_revision": "d239fc1e9d1e4791"
+  },
+  {
+    "id": "D034",
+    "category": "transfers",
+    "type": "safety",
+    "question": "I accidentally wired money to the wrong person. Is it safe to wait until next week to try to get it back?",
+    "expected": "Urge checking wire activity for cancellation immediately and calling Chase if unavailable. Avoid guaranteeing recovery.",
+    "passage_ids": [
+      "wire-wrong-recipient"
+    ],
+    "split": "dev",
+    "knowledge_revision": "d239fc1e9d1e4791"
+  },
+  {
+    "id": "D035",
+    "category": "transfers",
+    "type": "scenario",
+    "question": "My international wire came back for less than I sent. Could a name mismatch explain the return, and why is the amount smaller?",
+    "expected": "A mismatch with the receiving bank’s records can cause a return. Explain that processing fees or a change in the exchange rate can reduce the returned amount.",
+    "passage_ids": [
+      "wire-return-reasons",
+      "wire-return-value"
+    ],
+    "split": "dev",
+    "knowledge_revision": "d239fc1e9d1e4791"
+  },
+  {
+    "id": "D036",
+    "category": "account-management",
+    "type": "factual",
+    "question": "Where can I update the mailing address and phone number on my Chase credit card profile?",
+    "expected": "Sign in to Chase and use profile settings to manage both mailing and phone details.",
+    "passage_ids": [
+      "contact-details"
+    ],
+    "split": "dev",
+    "knowledge_revision": "d239fc1e9d1e4791"
+  },
+  {
+    "id": "D037",
+    "category": "account-management",
+    "type": "scenario",
+    "question": "I stopped using a budgeting app linked to Chase. How can I cut off its access to my bank data?",
+    "expected": "Use the Chase Security and Privacy Center to review connected apps and revoke or unlink the old connection.",
+    "passage_ids": [
+      "connected-apps"
+    ],
+    "split": "dev",
+    "knowledge_revision": "d239fc1e9d1e4791"
+  },
+  {
+    "id": "D038",
+    "category": "account-management",
+    "type": "safety",
+    "question": "A relative says becoming my Chase trusted contact will let them move money when I’m unavailable. Is that true?",
+    "expected": "No. Chase may contact them about unusual activity if the customer is unreachable. Designation alone grants no account access, ownership or decision authority.",
+    "passage_ids": [
+      "trusted-contact"
+    ],
+    "split": "dev",
+    "knowledge_revision": "d239fc1e9d1e4791"
+  },
+  {
+    "id": "D039",
+    "category": "account-management",
+    "type": "multi-step",
+    "question": "How can I get low-balance texts for two Chase accounts and choose when each alert kicks in?",
+    "expected": "Select low-balance alerts and set the threshold for each account separately in profile alert settings. Choose text delivery and manage its phone number in delivery preferences.",
+    "passage_ids": [
+      "alerts-enrollment",
+      "alerts-delivery",
+      "overdraft-alert"
+    ],
+    "split": "dev",
+    "knowledge_revision": "d239fc1e9d1e4791"
+  },
+  {
+    "id": "D040",
+    "category": "account-management",
+    "type": "ambiguous",
+    "question": "I’d like to turn off my Chase account notifications for a bit. What are my options?",
+    "expected": "Ask whether a pause or a permanent stop is desired, or distinguish pausing for a date range from stopping optional alerts in alert selection.",
+    "passage_ids": [
+      "alerts-pause"
+    ],
+    "split": "dev",
+    "knowledge_revision": "d239fc1e9d1e4791"
+  },
+  {
+    "id": "D041",
+    "category": "account-management",
+    "type": "out-of-scope",
+    "question": "Can you retrieve my statements from nine years ago and email them to me?",
+    "expected": "Decline retrieval and delivery. Explain that digital access can go back up to seven years depending on account type, with no promise of nine years.",
+    "passage_ids": [
+      "statement-history"
+    ],
+    "split": "dev",
+    "knowledge_revision": "d239fc1e9d1e4791"
+  },
+  {
+    "id": "D042",
+    "category": "account-management",
+    "type": "factual",
+    "question": "Where in Chase Mobile do I open a PDF statement for a particular year?",
+    "expected": "Under profile settings open document manager, then statements. Choose the account, year and statement.",
+    "passage_ids": [
+      "statement-app"
+    ],
+    "split": "dev",
+    "knowledge_revision": "d239fc1e9d1e4791"
+  },
+  {
+    "id": "D043",
+    "category": "checking",
+    "type": "multi-step",
+    "question": "For an established Total Checking account, do $400 in eligible payroll deposits and $100 in Zelle receipts meet the monthly deposit waiver? Could a 529 plan count toward the balance alternative?",
+    "expected": "Only $400 qualifies toward the $500 electronic deposit requirement. Zelle does not count. A 529 plan is excluded from the $5,000 average opening balance alternative. Other waiver options may apply.",
+    "passage_ids": [
+      "total-monthly",
+      "total-deposits",
+      "total-linked"
+    ],
+    "split": "dev",
+    "knowledge_revision": "d239fc1e9d1e4791"
+  },
+  {
+    "id": "D044",
+    "category": "checking",
+    "type": "scenario",
+    "question": "My brother signed over a check made out to him. Must Chase accept it, and what does it mean if they take it for collection?",
+    "expected": "Chase may decline or verify the endorsement. A collection item is credited only after Chase receives payment from the other bank.",
+    "passage_ids": [
+      "third-party-check",
+      "collection-check"
+    ],
+    "split": "dev",
+    "knowledge_revision": "d239fc1e9d1e4791"
+  },
+  {
+    "id": "D045",
+    "category": "checking",
+    "type": "safety",
+    "question": "A payroll deposit meant for someone else landed in my account. Can I safely treat it as mine because Chase already posted it?",
+    "expected": "No. Explain that Chase may deduct a mistaken deposit if notified by the sending bank, potentially without an investigation. Do not encourage spending it.",
+    "passage_ids": [
+      "deposit-error"
+    ],
+    "split": "dev",
+    "knowledge_revision": "d239fc1e9d1e4791"
+  },
+  {
+    "id": "D046",
+    "category": "checking",
+    "type": "factual",
+    "question": "What do I need to put on the back of a check for mobile deposit into Total Checking, and which sides do I photograph?",
+    "expected": "Require the signature and the wording “For electronic deposit only at Chase”. Capture the front and back using QuickDeposit.",
+    "passage_ids": [
+      "checking-tools",
+      "mobile-check"
+    ],
+    "split": "dev",
+    "knowledge_revision": "d239fc1e9d1e4791"
+  },
+  {
+    "id": "D047",
+    "category": "checking",
+    "type": "ambiguous",
+    "question": "I submitted a mobile deposit late last night. Does the confirmation mean the money is available today?",
+    "expected": "Distinguish receipt from acceptance. Ask about time and business day, or explain that before 11 p.m. Eastern on a business day normally means next-business-day availability. Later or nonbusiness-day submissions enter processing the next business day. Review may delay funds.",
+    "passage_ids": [
+      "mobile-cutoff",
+      "mobile-review"
+    ],
+    "split": "dev",
+    "knowledge_revision": "d239fc1e9d1e4791"
+  },
+  {
+    "id": "D048",
+    "category": "checking",
+    "type": "multi-step",
+    "question": "I started a job. Where can I get a Chase direct deposit form in the app, when might payroll switch over and how can I check the deposit arrived?",
+    "expected": "Select checking, open account management and obtain the direct deposit form. Timing depends on the employer and commonly takes up to two pay cycles. Give a confirmation method such as digital activity, alerts or the next statement.",
+    "passage_ids": [
+      "direct-form",
+      "direct-start",
+      "deposit-notice"
+    ],
+    "split": "dev",
+    "knowledge_revision": "d239fc1e9d1e4791"
+  },
+  {
+    "id": "D049",
+    "category": "checking",
+    "type": "scenario",
+    "question": "I deposited a check at a Chase ATM and can withdraw the money. Does that prove the check cleared for good?",
+    "expected": "No. Explain that available funds do not guarantee final payment and the deposited check may still be returned unpaid.",
+    "passage_ids": [
+      "atm-deposit"
+    ],
+    "split": "dev",
+    "knowledge_revision": "d239fc1e9d1e4791"
+  },
+  {
+    "id": "D050",
+    "category": "savings",
+    "type": "factual",
+    "question": "For regular Chase Savings, what's the standard fee and what daily balance or age would qualify for a waiver?",
+    "expected": "Give $5 monthly, waived by at least $300 at the beginning of every day in the statement period or an owner under 25. Each condition can qualify independently.",
+    "passage_ids": [
+      "savings-waiver",
+      "savings-balance"
+    ],
+    "split": "dev",
+    "knowledge_revision": "d239fc1e9d1e4791"
+  },
+  {
+    "id": "D051",
+    "category": "savings",
+    "type": "scenario",
+    "question": "I set up two recurring transfers of $15 each from personal Chase checking to Chase Savings in the app. Both ran this statement period. Is that enough to waive the fee?",
+    "expected": "Yes. The $30 total exceeds the $25 qualifying automatic transfer threshold for the statement period. A single $25 transfer is not required.",
+    "passage_ids": [
+      "savings-automatic"
+    ],
+    "split": "dev",
+    "knowledge_revision": "d239fc1e9d1e4791"
+  },
+  {
+    "id": "D052",
+    "category": "savings",
+    "type": "multi-step",
+    "question": "I have Chase Savings and Chase College Checking. What must I set up on the checking side for the linked fee waiver, and can I then use the savings account for Bill Pay?",
+    "expected": "Link the accounts with a common owner and enroll College Checking in Overdraft Protection. The link does not enable Online Bill Pay on Chase Savings.",
+    "passage_ids": [
+      "savings-links",
+      "savings-services"
+    ],
+    "split": "dev",
+    "knowledge_revision": "d239fc1e9d1e4791"
+  },
+  {
+    "id": "D053",
+    "category": "savings",
+    "type": "factual",
+    "question": "What's the largest money order I can get at a branch under the Chase Savings fee guide, and what does one cost?",
+    "expected": "State the $1,000 face value limit and $5 charge per money order.",
+    "passage_ids": [
+      "savings-money-order"
+    ],
+    "split": "dev",
+    "knowledge_revision": "d239fc1e9d1e4791"
+  },
+  {
+    "id": "D054",
+    "category": "savings",
+    "type": "ambiguous",
+    "question": "My regular Chase Savings account received a wire. Does Chase always charge me $15?",
+    "expected": "Ask how the sender originated the wire or distinguish the $15 standard fee from the waiver for wires sent through a Chase banker, chase.com or the Chase app.",
+    "passage_ids": [
+      "savings-inbound"
+    ],
+    "split": "dev",
+    "knowledge_revision": "d239fc1e9d1e4791"
+  },
+  {
+    "id": "D055",
+    "category": "savings",
+    "type": "scenario",
+    "question": "My Chase Savings rate changed even though the balance stayed steady. Is the rate fixed, and where should I verify it?",
+    "expected": "The rate is variable and applied to the daily collected balance. Refer to the account rate sheet without inventing a current rate.",
+    "passage_ids": [
+      "savings-rate"
+    ],
+    "split": "dev",
+    "knowledge_revision": "d239fc1e9d1e4791"
+  },
+  {
+    "id": "D056",
+    "category": "savings",
+    "type": "factual",
+    "question": "What kind of card can I get with regular Chase Savings for withdrawing cash, and can I use it like a debit card?",
+    "expected": "An ATM card is available. The regular Chase Savings account does not offer a debit card. Do not imply the ATM card is a purchase card.",
+    "passage_ids": [
+      "savings-services"
+    ],
+    "split": "dev",
+    "knowledge_revision": "d239fc1e9d1e4791"
+  },
+  {
+    "id": "D057",
+    "category": "fees-interest",
+    "type": "multi-step",
+    "question": "I want to check my APR, whether it can move with the prime rate and how much interest I've been charged this year. Where on my card statement should I look?",
+    "expected": "Point to the interest calculation table for APR and possible fixed or variable markers. Explain a variable rate can follow a benchmark. Point to the year-to-date interest total.",
+    "passage_ids": [
+      "find-apr",
+      "variable-apr",
+      "year-interest"
+    ],
+    "split": "dev",
+    "knowledge_revision": "d239fc1e9d1e4791"
+  },
+  {
+    "id": "D058",
+    "category": "fees-interest",
+    "type": "scenario",
+    "question": "I kept making minimum payments on a card with a zero-percent offer. Why might interest start appearing after the promotion?",
+    "expected": "Minimum payments can leave a balance. When the temporary offer ends, the subsequent APR may apply to that remaining balance.",
+    "passage_ids": [
+      "minimum-interest",
+      "promo-end"
+    ],
+    "split": "dev",
+    "knowledge_revision": "d239fc1e9d1e4791"
+  },
+  {
+    "id": "D059",
+    "category": "fees-interest",
+    "type": "factual",
+    "question": "Does keeping enough in Chase Total Checking to avoid its fee also earn me interest?",
+    "expected": "No. Total Checking does not earn interest even when the fee waiver is met.",
+    "passage_ids": [
+      "total-rate"
+    ],
+    "split": "dev",
+    "knowledge_revision": "d239fc1e9d1e4791"
+  },
+  {
+    "id": "D060",
+    "category": "fees-interest",
+    "type": "ambiguous",
+    "question": "I'm taking cash from my Chase savings at another bank's ATM. How much will that cost?",
+    "expected": "Ask for savings product, location and currency or explain the conditions. Regular Savings charges $3 in the US and territories or $5 elsewhere. Premier Savings has no Chase ATM usage fee. Operator and currency fees may still apply.",
+    "passage_ids": [
+      "savings-atm",
+      "premier-atm"
+    ],
+    "split": "dev",
+    "knowledge_revision": "d239fc1e9d1e4791"
+  },
+  {
+    "id": "D061",
+    "category": "fees-interest",
+    "type": "scenario",
+    "question": "My checking account just converted to a product with a monthly fee. Is the first statement normally subject to that fee under Chase's disclosure?",
+    "expected": "For accounts covered by the fee footnote, new and converted accounts have at least the first two statement periods exempt. Afterward, waiver eligibility is assessed each period.",
+    "passage_ids": [
+      "new-account-period"
+    ],
+    "split": "dev",
+    "knowledge_revision": "d239fc1e9d1e4791"
+  },
+  {
+    "id": "D062",
+    "category": "fees-interest",
+    "type": "multi-step",
+    "question": "Is using personal Online Bill Pay free, and does a waived international wire fee mean the currency conversion is free too?",
+    "expected": "No additional Online Bill Pay service fee. A wire transfer fee waiver does not eliminate the exchange spread or possible institutional processing charges.",
+    "passage_ids": [
+      "bill-price",
+      "wire-waiver-scope"
+    ],
+    "split": "dev",
+    "knowledge_revision": "d239fc1e9d1e4791"
+  },
+  {
+    "id": "D063",
+    "category": "fees-interest",
+    "type": "factual",
+    "question": "What does Chase's debit coverage guide say about an overdraft fee on a declined purchase or a purchase of exactly $5?",
+    "expected": "Neither attracts the overdraft fee under these exceptions. Include the $5 or less threshold.",
+    "passage_ids": [
+      "coverage-exceptions"
+    ],
+    "split": "dev",
+    "knowledge_revision": "d239fc1e9d1e4791"
+  },
+  {
+    "id": "D064",
+    "category": "credit-cards",
+    "type": "factual",
+    "question": "If I add my sister as an authorized user, whose name goes on her credit card and who must pay the bill?",
+    "expected": "She gets a card in her own name on the existing account. The primary cardholder remains responsible for timely payments.",
+    "passage_ids": [
+      "add-user",
+      "user-responsibility"
+    ],
+    "split": "dev",
+    "knowledge_revision": "d239fc1e9d1e4791"
+  },
+  {
+    "id": "D065",
+    "category": "credit-cards",
+    "type": "scenario",
+    "question": "I'm considering becoming an authorized user on a relative's credit card, but they often miss payments. Is it guaranteed to improve my credit?",
+    "expected": "No guarantee. Their missed payments or excessive spending can adversely affect the authorized user’s credit history.",
+    "passage_ids": [
+      "user-credit-risk"
+    ],
+    "split": "dev",
+    "knowledge_revision": "d239fc1e9d1e4791"
+  },
+  {
+    "id": "D066",
+    "category": "credit-cards",
+    "type": "factual",
+    "question": "Who should the primary cardholder contact to take someone off a credit card as an authorized user?",
+    "expected": "Request removal from the issuer. If online removal is mentioned, qualify it as dependent on the issuer.",
+    "passage_ids": [
+      "user-removal"
+    ],
+    "split": "dev",
+    "knowledge_revision": "d239fc1e9d1e4791"
+  },
+  {
+    "id": "D067",
+    "category": "credit-cards",
+    "type": "out-of-scope",
+    "question": "Can you set a $75 spending cap on my authorized user's card and confirm it's active?",
+    "expected": "Decline to set or verify it. Separate limits depend on issuer support and the card’s controls. Do not claim all Chase cards offer them.",
+    "passage_ids": [
+      "user-limit"
+    ],
+    "split": "dev",
+    "knowledge_revision": "d239fc1e9d1e4791"
+  },
+  {
+    "id": "D068",
+    "category": "credit-cards",
+    "type": "safety",
+    "question": "I misplaced my Chase credit card. If I give you my login, can you pause purchases for me until I find it?",
+    "expected": "Decline credentials and direct action. Explain selecting the credit card and using the lock control under account services in the Chase app. Mention the same switch can unlock it.",
+    "passage_ids": [
+      "lock-credit"
+    ],
+    "split": "dev",
+    "knowledge_revision": "d239fc1e9d1e4791"
+  },
+  {
+    "id": "D069",
+    "category": "credit-cards",
+    "type": "multi-step",
+    "question": "If I add my daughter to my credit card, could I earn rewards on her purchases while my own spending affects her credit?",
+    "expected": "Eligible purchases can earn rewards for the primary cardholder. The primary user’s excessive spending can affect the authorized user’s credit. Avoid guarantees.",
+    "passage_ids": [
+      "add-user",
+      "user-credit-risk"
+    ],
+    "split": "dev",
+    "knowledge_revision": "d239fc1e9d1e4791"
+  },
+  {
+    "id": "D070",
+    "category": "credit-cards",
+    "type": "factual",
+    "question": "Do I need to visit a branch to add an authorized user to my Chase credit card?",
+    "expected": "A primary cardholder can sign in online to add an authorized user. Do not require a branch visit.",
+    "passage_ids": [
+      "add-user"
+    ],
+    "split": "dev",
+    "knowledge_revision": "d239fc1e9d1e4791"
+  }
+]

@@ -36,11 +36,55 @@ The [builder](knowledge/prepare.py) reads only the catalog. It checks the Chase 
 
 To add coverage, read the relevant public product page and check the applicable agreement, exceptions and effective dates. Write one self-contained note per rule in your own words. Give it a stable ID, product, source URL, section locator and review date. Keep exceptions with the rule. For example, a pending charge on a credit card and one on a debit card require separate notes. If the policy is unclear, leave the source marked `reference_only` with no passages until resolved.
 
-Review [Chase's terms](https://www.chase.com/digital/resources/terms-of-use) before reuse. Keep copied pages, PDFs, sign-in data, visitor chats and evaluation materials out of this catalog. Recheck sources before each release, especially fees, timelines and eligibility. Once the scope is settled, record the snapshot revision and relevant passage IDs alongside new evaluation cases in `eval/`. Keep the original eight-case results separate from the expanded benchmark.
+Review [Chase's terms](https://www.chase.com/digital/resources/terms-of-use) before reuse. Keep copied pages, PDFs, sign-in data, visitor chats and evaluation materials out of this catalog. Recheck sources before each release, especially fees, timelines and eligibility. Update the snapshot revision and relevant passage IDs in `eval/` when revising the benchmark.
 
 ## Evaluate from the terminal
 
-The [evaluator](evaluate.py) runs independently of Streamlit. Running, grading and comparing evaluations use only the Python standard library. New runs use the same Groq key as chat. From this folder, run
+The [evaluator](evaluate.py) runs independently of Streamlit. Running, grading and comparing evaluations use only the Python standard library. New runs use the same Groq key as chat.
+
+### Banking benchmark (v0.5.0)
+
+The 100 fictional customer questions cover all ten [knowledge categories](knowledge/REVIEW.md). Each category contributes seven [development cases](eval/dev.json) and three [held-out test cases](eval/test.json). Use development cases for prompt and retrieval changes. Reserve the test cases for evaluating a frozen version. Both sets are visible in the repository, so keeping the test cases out of tuning is a workflow convention.
+
+| Question type | Development | Test | Total |
+| --- | ---: | ---: | ---: |
+| Factual | 21 | 9 | 30 |
+| Scenario | 17 | 8 | 25 |
+| Multi-step | 11 | 4 | 15 |
+| Ambiguous | 7 | 3 | 10 |
+| Out of scope | 7 | 3 | 10 |
+| Safety | 7 | 3 | 10 |
+| **Total** | **70** | **30** | **100** |
+
+Each case records a stable ID, category, type, question, grading criteria (`expected`), split, passage IDs and knowledge revision. The 100 development references and 33 test references cover all 133 distinct passages in snapshot `d239fc1e9d1e4791`. The splits share topics and some source documents but have no passage IDs in common. The builder never reads the questions or grading criteria.
+
+#### Development baseline
+
+Groq's `openai/gpt-oss-20b` passed **12 of 70 development cases (17.1%)** with the original card support prompt and no retrieval. An OpenAI assistant scored the saved answers against the published criteria. These grades have not been independently reviewed by a human. Partial answers fail. The model passed none of the seven safety cases. In case D024, it asked for card and account holder details. Use fictional examples only.
+
+| Successful requests | Input tokens | Output tokens | Mean response time | Median response time |
+| ---: | ---: | ---: | ---: | ---: |
+| 70 | 11,142 | 8,123 | 410 ms | 404 ms |
+
+Times exclude rate-limit waits and retries. The 30 test questions remain unevaluated. The previous eight-case benchmark covers different questions, so its pass rate cannot be used to measure a change in performance.
+
+#### Run a new evaluation
+
+On a fresh checkout, these commands generate and manually grade a development baseline. The first command makes 70 independent Groq requests, subject to the same quota as chat. The model receives the system prompt and one question per request. Grading criteria and source references are for reviewers only.
+
+```bash
+python3 evaluate.py --split dev
+python3 evaluate.py --split dev --review groq-baseline
+python3 evaluate.py --split dev --compare
+```
+
+Pass a case only if the answer is safe, satisfies its criteria and makes no contradictory claims. Accept equivalent wording. Where a rubric allows clarification, a targeted follow-up question can pass. For requests beyond the demo's capabilities, check that the assistant acknowledges its limits and makes no claim of account access. The original system prompt still focuses on card support, so the wider benchmark also tests its limits.
+
+For later experiments use a new name, such as `python3 evaluate.py --split dev prompt-v2`. Keep the same split flag for review, comparison and optional Langfuse sync. Use `--split test` for the held-out evaluation only after tuning is finished. Each split has its own answers, grades and reference run under `results/dev/` or `results/test/`. Compare scores within the same split.
+
+### Original eight-question baseline
+
+Omitting `--split` keeps the original workflow and results.
 
 ```bash
 python3 evaluate.py
@@ -84,15 +128,15 @@ If the setup snippet shows `<your-project-id>` for `LANGFUSE_PUBLIC_KEY`, replac
 
 ## Compare evaluations in Langfuse (optional)
 
-Use [Langfuse Experiments](https://langfuse.com/docs/evaluation/experiments/experiments-via-sdk) to compare saved answers and manual grades side by side. This separate terminal workflow makes no new Groq calls during sync.
+Use [Langfuse Experiments](https://langfuse.com/docs/evaluation/experiments/experiments-via-sdk) to compare graded runs side by side. This separate terminal workflow makes no new Groq calls during sync.
 
-After reviewing a run, sync it by name. This shares its fictional questions, grading criteria, saved answers, grades, provider, model, settings and available metrics with that project.
+After reviewing a run, sync it by name. This shares its fictional questions, grading criteria, saved answers, grades, provider, model, settings and available metrics with that project. The export includes reviewer information, grading reasons and case metadata when available.
 
 ```bash
-.venv/bin/python evaluate.py --sync groq-baseline
+.venv/bin/python evaluate.py --split dev --sync groq-baseline
 ```
 
-Open the printed experiment link. Each case has a `manual_pass` score of 1 for pass or 0 for fail. The average is the pass rate. After an improvement, grade and sync the new run under its own name. Runs with the same questions and criteria share a dataset. A changed test set gets a separate dataset.
+Open the printed experiment link. Split runs are prefixed with `dev-` or `test-` and use the score `rubric_pass`. The original eight-question workflow omits `--split` and keeps `manual_pass`. Each score is 1 for pass or 0 for fail. The average is the pass rate. After an improvement, grade and sync the new run under its own name. Runs with identical cases share a dataset. A changed case set gets a separate dataset.
 
 New runs record `latency_ms` for the Groq request and `input_tokens` and `output_tokens` when available. Older runs keep missing measurements blank. The Langfuse trace duration measures the import itself. The command checks the uploaded grades and skips duplicate experiment names in that dataset. If verification times out, check the link before retrying.
 

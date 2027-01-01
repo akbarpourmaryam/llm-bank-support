@@ -60,6 +60,30 @@ class TestSync(unittest.TestCase):
             lf.verify_grades(client, "demo", datetime.now(timezone.utc), {"one": 1})
 
     @unittest.skipUnless(find_spec("langfuse"), "optional Langfuse SDK")
+    def test_development_experiment(self):
+        client = Mock()
+        client.api.experiments.list.return_value.data = []
+        dataset = Mock(created_at=datetime.now(timezone.utc))
+        dataset.items = [SimpleNamespace(id="item1", metadata={"case_id": "01"})]
+        self.score["cases"][0]["split"] = "dev"
+        self.score.update(reviewer="Assistant review", reasons={"01": "Meets the criteria."})
+
+        def run(**kwargs):
+            self.assertEqual(kwargs["run_name"], "dev-groq-baseline")
+            self.assertEqual(kwargs["metadata"]["reviewer"], "Assistant review")
+            grades = kwargs["evaluators"][0](metadata=dataset.items[0].metadata)
+            self.assertEqual(grades[0].name, "rubric_pass")
+            self.assertEqual(grades[0].comment, "Meets the criteria.")
+            return SimpleNamespace(item_results=[SimpleNamespace(evaluations=grades)],
+                                   experiment_id="trial", experiment_url=None)
+
+        dataset.run_experiment.side_effect = run
+        with patch.object(lf, "dataset_for", return_value=dataset), \
+                patch.object(lf, "verify_grades") as verify, redirect_stdout(io.StringIO()):
+            lf.upload(client, "groq-baseline", self.rows, self.score)
+        self.assertEqual(verify.call_args.args[-1], "rubric_pass")
+
+    @unittest.skipUnless(find_spec("langfuse"), "optional Langfuse SDK")
     def test_experiment_offline(self):
         from langfuse import Langfuse
         from langfuse.api import NotFoundError

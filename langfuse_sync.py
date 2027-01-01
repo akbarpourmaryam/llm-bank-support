@@ -22,8 +22,11 @@ def dataset_for(client, cases):
     for case in cases:
         key = case["id"]
         item_id = str(uuid5(NAMESPACE_URL, f"{dataset.id}/{key}"))
-        fields = dict(input=case["question"], expected_output=case["expected"],
-                      metadata={"case_id": key})
+        metadata = {"case_id": key}
+        for field in ("split", "category", "type", "passage_ids", "knowledge_revision"):
+            if field in case:
+                metadata[field] = case[field]
+        fields = dict(input=case["question"], expected_output=case["expected"], metadata=metadata)
         existing = items.pop(item_id, None)
         if existing is None:
             client.create_dataset_item(dataset_name=name, id=item_id, **fields)
@@ -34,7 +37,7 @@ def dataset_for(client, cases):
     return client.get_dataset(name)
 
 
-def verify_grades(client, experiment_id, since, expected):
+def verify_grades(client, experiment_id, since, expected, score_name="manual_pass"):
     """Allow time for Langfuse to index scores. Never resubmit on a timeout."""
     for delay in (0, 1, 2, 4, 8):
         time.sleep(delay)
@@ -47,7 +50,7 @@ def verify_grades(client, experiment_id, since, expected):
             )
             grades.extend((item.experiment_item_id, score.value)
                           for item in page.data for score in item.scores or []
-                          if score.name == "manual_pass")
+                          if score.name == score_name)
             cursor = page.meta.cursor
             if not cursor:
                 break
@@ -67,6 +70,13 @@ def upload(client, name, rows, score):
             or [(r["id"], r["question"]) for r in rows] != [(c["id"], c["question"]) for c in cases]):
         raise ValueError("The saved answers and grades do not match. Nothing sent.")
 
+    split = cases[0].get("split")
+    if any(case.get("split") != split for case in cases):
+        raise ValueError("Cannot sync a mixture of question sets.")
+    if split:
+        name = f"{split}-{name}"
+    score_name = "rubric_pass" if split else "manual_pass"
+    reviewer = score.get("reviewer", "Manual review")
     dataset = dataset_for(client, cases)
     if len(dataset.items) != len(cases):
         raise RuntimeError("Dataset is incomplete. Please retry once Langfuse has indexed it.")
@@ -82,7 +92,8 @@ def upload(client, name, rows, score):
 
     def grades(*, metadata, **kwargs):
         key = metadata["case_id"]
-        scores = [Evaluation(name="manual_pass", value=int(key in passed))]
+        scores = [Evaluation(name=score_name, value=int(key in passed),
+                             comment=score.get("reasons", {}).get(key))]
         for metric, value in answers[key].get("metrics", {}).items():
             if metric in ("latency_ms", "input_tokens", "output_tokens"):
                 scores.append(Evaluation(name=metric, value=value))
@@ -91,11 +102,12 @@ def upload(client, name, rows, score):
     first = rows[0]
     result = dataset.run_experiment(
         name="Bank support", run_name=name, task=saved_answer, evaluators=[grades],
-        description="Saved answers with manual grades. Trace duration measures import time.",
+        description=f"{reviewer} Trace duration measures import time.",
         metadata={
             "model": first["model"], "provider": first.get("provider", "ollama"),
             "settings": first.get("settings", {}), "passed": len(passed), "total": len(rows),
-            "source": "graded-local-evaluation",
+            "source": "graded-local-evaluation", "reviewer": reviewer,
+            "split": split or "original",
         },
         max_concurrency=1,
     )
@@ -106,7 +118,7 @@ def upload(client, name, rows, score):
     if result.experiment_url:
         print(result.experiment_url)
     expected = {item.id: int(item.metadata["case_id"] in passed) for item in dataset.items}
-    verify_grades(client, result.experiment_id, since, expected)
+    verify_grades(client, result.experiment_id, since, expected, score_name)
 
 
 def sync(name, rows, score):
