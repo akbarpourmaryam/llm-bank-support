@@ -31,7 +31,7 @@ def api_key():
     return key.strip()
 
 
-def answer(messages):
+def answer(messages, *, metrics=None):
     key = api_key()
     payload = {
         "model": MODEL,
@@ -48,6 +48,8 @@ def answer(messages):
                      "User-Agent": "llm-card-support/1.0"},
         )
         response = connection.getresponse()
+        if metrics is not None:
+            metrics["http_status"] = response.status
         if response.status == 429:
             raise RuntimeError("Groq usage limit reached. Please try again later.")
         if response.status in (401, 403):
@@ -57,6 +59,17 @@ def answer(messages):
         data = json.load(response)
         if data["model"] != MODEL:
             raise RuntimeError("Groq returned a different model. Check the configured model before continuing.")
+        if metrics is not None and isinstance(data.get("usage"), dict):
+            usage = data["usage"]
+            for field, metric in (("prompt_tokens", "input_tokens"), ("completion_tokens", "output_tokens")):
+                if type(usage.get(field)) is int and usage[field] >= 0:
+                    metrics[metric] = usage[field]
+            details = usage.get("prompt_tokens_details")
+            if isinstance(details, dict) and type(details.get("cached_tokens")) is int:
+                metrics["cached_tokens"] = details["cached_tokens"]
+            seconds = usage.get("completion_time")
+            if type(seconds) in (int, float) and seconds > 0 and "output_tokens" in metrics:
+                metrics["tokens_per_second"] = round(metrics["output_tokens"] / seconds, 2)
         choice = data["choices"][0]
         if choice.get("finish_reason") != "stop":
             raise RuntimeError("Groq returned an incomplete reply. Please try a shorter question.")

@@ -1,0 +1,4 @@
+# Copy to langfuse.local.toml and use the region shown in your project.
+LANGFUSE_BASE_URL = "https://cloud.langfuse.com"
+LANGFUSE_PUBLIC_KEY = ""
+LANGFUSE_SECRET_KEY = ""

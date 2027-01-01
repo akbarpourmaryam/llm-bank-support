@@ -3,12 +3,14 @@ from time import monotonic
 import streamlit as st
 
 from chatbot import MODEL, answer, api_key
+from tracing import chat_metrics
 
-st.set_page_config(page_title="Card support demo", page_icon="💬")
-st.title("Card support")
+st.set_page_config(page_title="Banksupport demo", page_icon="💬")
+st.title("Bank support")
 st.caption(f"Independent demo · Groq · `{MODEL}` · No account access")
 st.info("**This demo is under development.** Don’t rely on it for financial decisions.")
-st.caption("Use fictional details only. Groq receives your question and up to 10 prior messages.")
+st.caption("Use fictional details only. Groq receives your question and up to 10 prior messages. "
+           "Langfuse receives usage and performance metrics only.")
 
 try:
     api_key()
@@ -37,8 +39,8 @@ if question and question.strip():
     user = {"role": "user", "content": question.strip()}
     st.chat_message("user").text(user["content"])
     try:
-        with st.spinner("Generating an answer…"):
-            reply = answer(history[-10:] + [user])
+        with st.spinner("Generating an answer…"), chat_metrics() as metrics:
+            reply = answer(history[-10:] + [user], metrics=metrics)
     except RuntimeError as error:
         st.error(str(error))
     else:

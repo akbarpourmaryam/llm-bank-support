@@ -2,6 +2,7 @@
 import argparse
 import json
 import re
+import time
 from datetime import datetime
 from pathlib import Path
 
@@ -48,14 +49,30 @@ def run(name):
     for index, case in enumerate(cases, 1):
         print(f"[{index}/{len(cases)}] Asking {MODEL} case {case['id']}…", flush=True)
         question = case["question"]
-        reply = answer([{"role": "user", "content": question}])
+        metrics = {}
+        start = time.perf_counter()
+        reply = answer([{"role": "user", "content": question}], metrics=metrics)
+        metrics["latency_ms"] = round((time.perf_counter() - start) * 1000)
         rows.append({
             "id": case["id"], "question": question, "answer": reply,
             "provider": "groq", "model": MODEL, "settings": SETTINGS, "system": SYSTEM,
+            "metrics": metrics,
         })
     save(path, rows)
     print(f"Saved {path}")
     print(f"Grade with: python3 evaluate.py --review {name}")
+
+
+def sync_run(name):
+    from langfuse_sync import sync
+
+    path = RESULTS / f"{name}.json"
+    grades = RESULTS / "scores" / path.name
+    if not path.is_file():
+        raise ValueError(f"No saved answers for '{name}'. Use --compare to list runs.")
+    if not grades.is_file():
+        raise ValueError(f"Grade this run first with python3 evaluate.py --review {name}")
+    sync(name, read(path), read(grades))
 
 
 def review(name):
@@ -151,9 +168,13 @@ def main(argv=None):
                         help="Grade saved answers or inspect existing grades")
     action.add_argument("--compare", action="store_true",
                         help="List scores and changes relative to baseline")
+    action.add_argument("--sync", metavar="NAME", type=run_name,
+                        help="Send one graded evaluation to Langfuse without calling Groq")
     args = parser.parse_args(argv)
     try:
-        if args.compare:
+        if args.sync:
+            sync_run(args.sync)
+        elif args.compare:
             compare()
         elif args.review:
             review(args.review)

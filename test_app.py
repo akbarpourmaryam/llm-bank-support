@@ -5,7 +5,7 @@ import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from unittest.mock import call, patch
+from unittest.mock import ANY, call, patch
 from streamlit.testing.v1 import AppTest
 import chatbot
 import evaluate
@@ -15,6 +15,7 @@ ROOT = Path(__file__).parent
 
 class TestChat(unittest.TestCase):
     def setUp(self):
+        self.tracer = self.enterContext(patch("tracing._client")).return_value
         self.enterContext(patch.dict(os.environ, {"GROQ_API_KEY": "test-only"}))
         self.client = self.enterContext(patch("chatbot.HTTPSConnection"))
         self.connection = self.client.return_value
@@ -22,8 +23,14 @@ class TestChat(unittest.TestCase):
         self.response.status = 200
         self.response.read.return_value = json.dumps({
             "model": chatbot.MODEL,
+            "usage": {"prompt_tokens": 42, "completion_tokens": 7},
             "choices": [{"finish_reason": "stop", "message": {"content": "Demo reply"}}],
         }).encode()
+
+    def test_usage(self):
+        metrics = {}
+        chatbot.answer([{"role": "user", "content": "Hi"}], metrics=metrics)
+        self.assertEqual(metrics, {"http_status": 200, "input_tokens": 42, "output_tokens": 7})
 
     def test_chat(self):
         app = AppTest.from_file(str(ROOT / "app.py")).run()
@@ -48,8 +55,34 @@ class TestChat(unittest.TestCase):
         self.assertEqual(data["messages"][0]["content"], chatbot.SYSTEM)
         self.assertEqual(data["messages"][-1]["content"], "How long?")
         self.assertEqual(len(app.chat_message), 4)
+        self.assertEqual(self.tracer.start_observation.call_count, 2)
+        generation = self.tracer.start_observation.return_value
+        self.assertEqual(generation.end.call_count, 2)
+        self.assertEqual(generation.update.call_args.kwargs["usage_details"],
+                         {"input": 42, "output": 7, "total": 49})
+        for private in ("What is a dispute?", "How long?", "Demo reply", chatbot.SYSTEM, "test-only"):
+            self.assertNotIn(private, str(self.tracer.mock_calls))
         app.button[0].click().run()
         self.assertEqual(len(app.chat_message), 0)
+        self.assertEqual(self.tracer.start_observation.call_count, 2)
+
+    def test_trace_failure_does_not_break_chat(self):
+        self.tracer.start_observation.side_effect = RuntimeError("telemetry offline")
+        app = AppTest.from_file(str(ROOT / "app.py")).run()
+        with self.assertLogs(level="WARNING"):
+            app.chat_input[0].set_value("Question").run()
+        self.assertFalse(app.exception)
+        self.assertEqual(app.session_state["groq_messages"][-1]["content"], "Demo reply")
+
+    def test_cached_tokens_and_speed(self):
+        data = json.loads(self.response.read.return_value)
+        data["usage"].update(prompt_tokens_details={"cached_tokens": 10}, completion_time=0.25)
+        self.response.read.return_value = json.dumps(data).encode()
+        app = AppTest.from_file(str(ROOT / "app.py")).run()
+        app.chat_input[0].set_value("Question").run()
+        details = self.tracer.start_observation.return_value.update.call_args.kwargs
+        self.assertEqual(details["metadata"]["tokens_per_second"], 28)
+        self.assertAlmostEqual(details["cost_details"]["total"], (32*.17 + 10*.09 + 7*.36)/1e6, places=12)
 
     def test_missing_key_and_local_secrets(self):
         with TemporaryDirectory() as folder, patch.dict(os.environ, {"GROQ_API_KEY": ""}):
@@ -69,6 +102,7 @@ class TestChat(unittest.TestCase):
         app.chat_input[0].set_value("Another question").run()
         self.assertIn("five questions", app.warning[0].value)
         self.assertEqual(self.connection.request.call_count, 5)
+        self.assertEqual(self.tracer.start_observation.call_count, 5)
 
     def test_rate_limit(self):
         self.response.status = 429
@@ -77,6 +111,11 @@ class TestChat(unittest.TestCase):
         self.assertIn("limit", app.error[0].value)
         self.assertEqual(app.session_state["groq_messages"], [])
         self.connection.request.assert_called_once()
+        details = self.tracer.start_observation.return_value.update.call_args.kwargs
+        self.assertEqual(details["level"], "ERROR")
+        self.assertEqual(details["status_message"], "rate_limit")
+        self.assertIsNone(details["usage_details"])
+        self.assertIsNone(details["cost_details"])
 
     def test_reject_unusable_replies(self):
         for status, reply in [
@@ -106,9 +145,10 @@ class TestEvaluation(unittest.TestCase):
         cases = evaluate.read(evaluate.CASES)
         evaluate.main([])
         self.assertEqual(self.model.call_args_list, [
-            call([{"role": "user", "content": c["question"]}]) for c in cases
+            call([{"role": "user", "content": c["question"]}], metrics=ANY) for c in cases
         ])
         baseline = self.results / "groq-baseline.json"
+        self.assertIn("latency_ms", evaluate.read(baseline)[0]["metrics"])
         original = baseline.read_bytes()
         with self.assertRaisesRegex(SystemExit, "already exists"):
             evaluate.main(["groq-baseline"])

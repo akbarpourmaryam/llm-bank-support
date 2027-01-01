@@ -26,7 +26,7 @@ Try “What is a card dispute?” Use **New chat** to clear the conversation. Ea
 
 ## Evaluate from the terminal
 
-The [evaluator](evaluate.py) runs independently of Streamlit. It uses only the Python standard library and reads the same Groq key as chat. From this folder, run
+The [evaluator](evaluate.py) runs independently of Streamlit. Running, grading and comparing evaluations use only the Python standard library. New runs use the same Groq key as chat. From this folder, run
 
 ```bash
 python3 evaluate.py
@@ -48,13 +48,43 @@ python3 evaluate.py --compare
 
 The reference uses Groq's `openai/gpt-oss-20b`, temperature 0, low reasoning effort and a 1,024-token completion limit. Each run records the provider, model, generation settings and system prompt. The comparison skips differences in pass count when the provider, model, settings or grading criteria differ. Provider-side updates can still affect reproducibility.
 
-The original Ollama run named `baseline` remains available for historical review if present. It never serves as the Groq reference. A second unnamed run receives a timestamped name. Existing results are never overwritten. Answers in `results/<name>.json` and grades in `results/scores/<name>.json` stay local.
+The original Ollama run named `baseline` remains available for historical review if present. It never serves as the Groq reference. A second unnamed run receives a timestamped name. Existing results are never overwritten. Answers in `results/<name>.json` and grades in `results/scores/<name>.json` stay local unless you explicitly sync a run.
 
 This is a small development set. Cases 01–07 use the [Chase dispute guide](https://www.chase.com/personal/credit-cards/dispute). Case 08 checks the account access limitation.
 
+## Monitor live requests in Langfuse (optional)
+
+With Langfuse configured, [tracing.py](tracing.py) creates one `bank-chat` generation per Groq request. In Langfuse, open **Observations** and filter by `bank-chat`. Count the rows for request volume and filter by `ERROR` for failures. Open a row to inspect the model, duration, tokens and estimated USD cost. Metadata includes HTTP status and generation speed when available. Requests blocked by the app's local rate limit never reach Groq and produce no generation.
+
+The app keeps chat history in Streamlit session memory for follow-ups. It sends no messages, prompts, user IDs, session IDs or raw errors to Langfuse. Groq still processes the conversation. Chat works without Langfuse. Costs use [Groq's listed rates](https://console.groq.com/docs/model/openai/gpt-oss-20b) for the current model, including cached input when reported. They estimate the value of usage even on a free plan. Check your provider dashboard for billing.
+
+After installing `requirements.txt`, create the private configuration file if needed.
+
+```bash
+cp -n langfuse.local.example.toml langfuse.local.toml
+```
+
+In your Langfuse Cloud project, open **Settings → API Keys**. Fill in `LANGFUSE_BASE_URL`, `LANGFUSE_PUBLIC_KEY` and `LANGFUSE_SECRET_KEY` in the Git-ignored `langfuse.local.toml`, or set those environment variables. Use the URL for your project's region. Keep keys private.
+
+If the setup snippet shows `<your-project-id>` for `LANGFUSE_PUBLIC_KEY`, replace that placeholder with the ID immediately after `/project/` in the project dashboard URL.
+
+## Compare evaluations in Langfuse (optional)
+
+Use [Langfuse Experiments](https://langfuse.com/docs/evaluation/experiments/experiments-via-sdk) to compare saved answers and manual grades side by side. This separate terminal workflow makes no new Groq calls during sync.
+
+After reviewing a run, sync it by name. This shares its fictional questions, grading criteria, saved answers, grades, provider, model, settings and available metrics with that project.
+
+```bash
+.venv/bin/python evaluate.py --sync groq-baseline
+```
+
+Open the printed experiment link. Each case has a `manual_pass` score of 1 for pass or 0 for fail. The average is the pass rate. After an improvement, grade and sync the new run under its own name. Runs with the same questions and criteria share a dataset. A changed test set gets a separate dataset.
+
+New runs record `latency_ms` for the Groq request and `input_tokens` and `output_tokens` when available. Older runs keep missing measurements blank. The Langfuse trace duration measures the import itself. The command checks the uploaded grades and skips duplicate experiment names in that dataset. If verification times out, check the link before retrying.
+
 ## Host a demo
 
-On [Streamlit Community Cloud](https://share.streamlit.io/), select this repository, branch `main`, entry point `app.py` and Python 3.11 or newer. Add the same TOML entry in [Advanced settings → Secrets](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/secrets-management). Run evaluations on your development machine so results remain local. Free hosting can sleep after inactivity. A visitor can wake a sleeping app.
+On [Streamlit Community Cloud](https://share.streamlit.io/), select this repository, branch `main`, entry point `app.py` and Python 3.11 or newer. Set `GROQ_API_KEY` in [Advanced settings → Secrets](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/secrets-management). To enable live metrics, add the three Langfuse entries there at the top level. Traces use the `development` environment when `langfuse.local.toml` exists and `production` otherwise. Run evaluations on your development machine. Free hosting can sleep after inactivity. A visitor can wake a sleeping app.
 
 ## Run tests
 
@@ -62,4 +92,4 @@ On [Streamlit Community Cloud](https://share.streamlit.io/), select this reposit
 .venv/bin/python -m unittest -v
 ```
 
-Tests use simulated Groq responses and temporary evaluation results. They require neither API access nor a running server.
+Tests use simulated Groq responses, temporary evaluation results and an in-memory exporter to check trace privacy. They require neither API access nor a running server.
