@@ -8,3 +8,4 @@ __pycache__/
 /AGENTS.md
 results/
 /langfuse.local.toml
+/knowledge/build/

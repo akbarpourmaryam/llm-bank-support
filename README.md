@@ -24,6 +24,20 @@ python3 -m venv .venv
 
 Try “What is a card dispute?” Use **New chat** to clear the conversation. Each session allows five requests per minute. All visitors and evaluations share the [Groq account limits](https://console.groq.com/docs/rate-limits). If the quota runs out, the app asks visitors to retry later.
 
+## Prepare the knowledge base locally (v0.4.0)
+
+The [source catalog](knowledge/chase.json) contains 133 original English passages across ten US personal banking categories. The [review and source index](knowledge/REVIEW.md) lists 29 official Chase pages and two disclosures, including their review dates and the current snapshot revision. The live app and evaluator still run without retrieval.
+
+```bash
+python3 knowledge/prepare.py
+```
+
+The [builder](knowledge/prepare.py) reads only the catalog. It checks the Chase URL format, category, dates, PDF page references, related passage IDs and duplicates. It writes one passage per line to `knowledge/build/chase-<revision>.jsonl`. Use only the printed file for that revision. Rebuilding unchanged notes produces the same file. The script runs offline with Python's standard library. It does not recheck web content.
+
+To add coverage, read the relevant public product page and check the applicable agreement, exceptions and effective dates. Write one self-contained note per rule in your own words. Give it a stable ID, product, source URL, section locator and review date. Keep exceptions with the rule. For example, a pending charge on a credit card and one on a debit card require separate notes. If the policy is unclear, leave the source marked `reference_only` with no passages until resolved.
+
+Review [Chase's terms](https://www.chase.com/digital/resources/terms-of-use) before reuse. Keep copied pages, PDFs, sign-in data, visitor chats and evaluation materials out of this catalog. Recheck sources before each release, especially fees, timelines and eligibility. Once the scope is settled, record the snapshot revision and relevant passage IDs alongside new evaluation cases in `eval/`. Keep the original eight-case results separate from the expanded benchmark.
+
 ## Evaluate from the terminal
 
 The [evaluator](evaluate.py) runs independently of Streamlit. Running, grading and comparing evaluations use only the Python standard library. New runs use the same Groq key as chat. From this folder, run

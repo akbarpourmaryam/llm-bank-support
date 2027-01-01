@@ -1,0 +1,1169 @@
+[
+  {
+    "id": "dispute",
+    "title": "Card disputes",
+    "product": "Personal credit and debit cards",
+    "url": "https://www.chase.com/personal/credit-cards/dispute",
+    "checked_on": "2027-01-01",
+    "passages": [
+      {
+        "id": "billing-error",
+        "category": "disputes-refunds",
+        "section": "Recognized purchase errors",
+        "text": "A duplicate debit or credit card charge, an incorrect purchase amount or a missing refund can be a merchant billing problem even when the customer authorized the original purchase."
+      },
+      {
+        "id": "merchant-record",
+        "category": "disputes-refunds",
+        "section": "Merchant contact",
+        "text": "For a recognized purchase with a billing problem, keep a record of when the merchant was contacted, the name of the representative and the outcome of the conversation."
+      },
+      {
+        "id": "pending-credit",
+        "category": "disputes-refunds",
+        "section": "Pending card disputes",
+        "text": "For a recognized Chase credit card purchase with a billing error, the charge must post before a dispute can start. A suspected unauthorized use should be reported immediately.",
+        "related_ids": [
+          "suspected-fraud",
+          "pending-debit"
+        ]
+      },
+      {
+        "id": "pending-debit",
+        "category": "disputes-refunds",
+        "section": "Pending card disputes",
+        "text": "For a recognized Chase debit card purchase with a billing error, a phone dispute can start while the charge is pending. An online dispute requires a posted charge. Report suspected unauthorized use immediately.",
+        "related_ids": [
+          "suspected-fraud",
+          "pending-credit"
+        ]
+      },
+      {
+        "id": "pending-cancellation",
+        "category": "disputes-refunds",
+        "section": "Removing pending charges",
+        "text": "The merchant is the only party that can cancel a pending card purchase. Canceling a purchase is a different process from opening a dispute.",
+        "related_ids": [
+          "suspected-fraud"
+        ]
+      },
+      {
+        "id": "dispute-duration",
+        "category": "disputes-refunds",
+        "section": "Resolution time",
+        "text": "Chase gives a window of up to 90 days for resolving a debit or credit card dispute. The merchant and the nature of the case affect the timing."
+      },
+      {
+        "id": "withdraw-dispute",
+        "category": "disputes-refunds",
+        "section": "Withdrawing an existing dispute",
+        "text": "To withdraw a dispute already submitted to Chase, use the telephone number printed on the back of the card. Withdrawing a dispute does not cancel the underlying purchase."
+      },
+      {
+        "id": "open-dispute",
+        "category": "disputes-refunds",
+        "section": "Opening a dispute online",
+        "text": "For an unresolved billing error on a posted Chase card purchase, open the transaction in the signed-in account and follow its dispute instructions."
+      },
+      {
+        "id": "dispute-window",
+        "category": "disputes-refunds",
+        "section": "Submission deadline",
+        "text": "Chase’s card dispute guide specifies a 60-day filing window starting with the first statement showing the transaction. Suspected unauthorized use calls for immediate reporting.",
+        "related_ids": [
+          "suspected-fraud"
+        ]
+      },
+      {
+        "id": "credit-investigation",
+        "category": "disputes-refunds",
+        "section": "Required payment during investigation",
+        "text": "During a Chase credit card investigation, the disputed transaction and related disputed fees or interest are excluded from the required payment until the case is resolved. This applies to the disputed amounts only."
+      },
+      {
+        "id": "debit-provisional",
+        "category": "disputes-refunds",
+        "section": "Access to funds during investigation",
+        "text": "Chase often issues temporary credit while investigating a debit card dispute. It usually arrives within 48 hours but may take up to ten business days. This credit is provisional."
+      },
+      {
+        "id": "merchant-name",
+        "category": "fraud-security",
+        "section": "Identifying an unfamiliar merchant",
+        "text": "The billing name or location on a card transaction can differ from the merchant’s storefront. An authorized user may also have made the purchase. If unauthorized use is suspected, contact Chase immediately."
+      }
+    ]
+  },
+  {
+    "id": "report",
+    "title": "Reporting suspected fraud",
+    "product": "Personal cards and deposit accounts",
+    "url": "https://www.chase.com/digital/resources/privacy-security/security/report-fraud",
+    "checked_on": "2027-01-01",
+    "passages": [
+      {
+        "id": "suspected-fraud",
+        "category": "fraud-security",
+        "section": "Reporting channels by account type",
+        "text": "Suspected account compromise or an unauthorized charge warrants an immediate call to Chase. Use the official fraud reporting page to find the contact for the affected account type. Do not wait for a pending charge to post."
+      }
+    ]
+  },
+  {
+    "id": "debit",
+    "title": "Debit and ATM card services",
+    "product": "Personal debit and ATM cards",
+    "url": "https://www.chase.com/personal/personal-account/faqs/debit-atm-card",
+    "checked_on": "2027-01-01",
+    "passages": [
+      {
+        "id": "activate-debit",
+        "category": "debit-cards",
+        "section": "Card activation",
+        "text": "Chase offers online and telephone activation for debit cards. A PIN transaction at a Chase ATM can also activate a debit card. An ATM-only card is ready to use on receipt."
+      },
+      {
+        "id": "lock-debit",
+        "category": "debit-cards",
+        "section": "Card controls",
+        "text": "For a misplaced debit card, the Chase mobile app provides lock and unlock controls in the account management area. On chase.com, choose More and then Account services for the debit card lock.",
+        "related_ids": [
+          "suspected-fraud"
+        ]
+      },
+      {
+        "id": "missing-delivery",
+        "category": "debit-cards",
+        "section": "Card delivery",
+        "text": "A new Chase debit card usually arrives in about a week. If two weeks have passed without delivery, the customer can request another card online.",
+        "related_ids": [
+          "replace-delivery"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pay",
+    "title": "Credit card payments",
+    "product": "Personal credit cards",
+    "url": "https://www.chase.com/personal/credit-cards/login-epay",
+    "checked_on": "2027-01-01",
+    "passages": [
+      {
+        "id": "payment-channels",
+        "category": "payments",
+        "section": "Ways to pay",
+        "text": "A Chase credit card payment can be made online, through the mobile app, by automated phone service or at a Chase branch or ATM."
+      },
+      {
+        "id": "payment-dates",
+        "category": "payments",
+        "section": "Online payment processing",
+        "text": "For a credit card payment made directly through Chase’s card payment page, the credit date determines timeliness and interest. The posting date indicates when the payment appears in activity and changes the balance. Bill Pay and third-party services may follow different schedules."
+      },
+      {
+        "id": "late-evening-payment",
+        "category": "payments",
+        "section": "Online processing table and exceptions",
+        "text": "For a Chase credit card payment submitted through the card payment page on chase.com from 8 p.m. through 11:59 p.m. Eastern, Chase credits the payment that day. Posting normally follows the next day, except Friday evening payments post Sunday evening. Other payment services may use different cutoffs."
+      }
+    ]
+  },
+  {
+    "id": "autopay",
+    "title": "Automatic payments in the mobile app",
+    "product": "Personal credit cards",
+    "url": "https://www.chase.com/digital/customer-service/helpful-tips/credit-cards/mobile/set-up-autopay",
+    "checked_on": "2027-01-01",
+    "passages": [
+      {
+        "id": "setup-autopay",
+        "category": "payments",
+        "section": "Automatic payment setup",
+        "text": "For a Chase credit card, open the card payment screen in the signed-in mobile app. Select automatic payments, choose a payment amount and funding account, and review the selections before confirming enrollment."
+      }
+    ]
+  },
+  {
+    "id": "transfers",
+    "title": "Transfers between Chase and other banks",
+    "product": "External bank transfers",
+    "url": "https://www.chase.com/digital/transfer",
+    "checked_on": "2027-01-01",
+    "passages": [
+      {
+        "id": "link-external",
+        "category": "transfers",
+        "section": "External account verification",
+        "text": "To link an external bank account for transfers, start in the external accounts area of Chase’s payment and transfer menu. Verification options depend on the other bank and can include confirming two test deposits."
+      },
+      {
+        "id": "transfer-limits",
+        "category": "transfers",
+        "section": "Transfer limits",
+        "text": "Chase displays the applicable daily limit during setup of an external transfer. The limit can vary, and the other institution may apply its own restriction."
+      },
+      {
+        "id": "transfer-time",
+        "category": "transfers",
+        "section": "Transfer timing",
+        "text": "Transfers between Chase and a linked account at another bank typically take two to three business days. This estimate is for external bank transfers and does not describe a wire transfer."
+      },
+      {
+        "id": "external-fee",
+        "category": "transfers",
+        "section": "External transfer charges",
+        "text": "Chase lists no charge for its external bank transfer service. The other bank may charge for moving funds to Chase. Wire pricing is separate."
+      },
+      {
+        "id": "repeat-transfer",
+        "category": "transfers",
+        "section": "Recurring transfers",
+        "text": "In Chase’s transfer scheduling screen, choose the accounts and amount, then enable repeating transfers. The schedule includes frequency, dates and duration."
+      }
+    ]
+  },
+  {
+    "id": "update",
+    "title": "Contact information",
+    "product": "Personal credit cards",
+    "url": "https://www.chase.com/personal/credit-cards/update-account",
+    "checked_on": "2027-01-01",
+    "passages": [
+      {
+        "id": "contact-details",
+        "category": "account-management",
+        "section": "Profile settings",
+        "text": "A signed-in Chase cardholder can manage mailing addresses, phone numbers and email addresses through the profile settings in their Chase account."
+      }
+    ]
+  },
+  {
+    "id": "checking",
+    "title": "Total Checking account features",
+    "product": "Chase Total Checking",
+    "url": "https://www.chase.com/personal/checking/total-checking",
+    "checked_on": "2027-01-01",
+    "passages": [
+      {
+        "id": "checking-tools",
+        "category": "checking",
+        "section": "Mobile account features",
+        "text": "Chase Total Checking supports mobile check deposits through QuickDeposit. The app also includes a control for locking a misplaced debit card."
+      },
+      {
+        "id": "total-monthly",
+        "category": "checking",
+        "section": "Monthly service fee options",
+        "text": "The standard Chase Total Checking monthly fee is $15. After any initial exemption, meeting one condition per statement period waives the fee. Options include $500 or more in qualifying electronic deposits, at least $1,500 at the start of every day, a $5,000 or higher average daily opening balance including eligible linked assets, or a qualifying primary checking link.",
+        "related_ids": [
+          "new-account-period",
+          "total-deposits",
+          "total-linked"
+        ]
+      },
+      {
+        "id": "total-assist",
+        "category": "checking",
+        "section": "Overdraft Assist",
+        "text": "For Chase Total Checking, ending a business day no more than $50 below zero avoids the overdraft fee. For a larger overdraft, bringing the shortfall to $50 or less by the end of the next business day also qualifies.",
+        "related_ids": [
+          "assist-cutoff",
+          "overdraft-posting"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "savings",
+    "title": "Savings account fees",
+    "product": "Chase Savings",
+    "url": "https://www.chase.com/personal/fees/savings",
+    "checked_on": "2027-01-01",
+    "passages": [
+      {
+        "id": "savings-waiver",
+        "category": "savings",
+        "section": "Monthly fee eligibility",
+        "text": "For Chase Savings, the standard $5 monthly service fee can be waived by meeting just one qualifying condition per statement period. Options involve balance, automatic transfers, linked accounts or an owner’s age. Premier Savings has different rules.",
+        "related_ids": [
+          "new-account-period",
+          "savings-automatic",
+          "savings-balance",
+          "savings-links"
+        ]
+      },
+      {
+        "id": "savings-automatic",
+        "category": "savings",
+        "section": "Monthly waiver using automatic transfers",
+        "text": "For Chase Savings, one fee waiver option is at least $25 in total Autosave or other recurring transfers per statement period from a personal Chase checking account. Use chase.com or the Chase app for these automatic transfers.",
+        "related_ids": [
+          "new-account-period"
+        ]
+      },
+      {
+        "id": "savings-atm",
+        "category": "fees-interest",
+        "section": "ATM fees by location",
+        "text": "With Chase Savings, a withdrawal at a non-Chase ATM costs $3 in the US or its territories and $5 elsewhere. The operator may add a surcharge. Chase may also apply a currency adjustment to withdrawals in currencies other than US dollars."
+      },
+      {
+        "id": "savings-inbound",
+        "category": "savings",
+        "section": "Incoming wires",
+        "text": "For Chase Savings, an incoming wire normally carries a $15 Chase transfer fee. Chase waives it when the sender used a Chase banker, chase.com or the Chase app to originate the wire.",
+        "related_ids": [
+          "wire-waiver-scope"
+        ]
+      },
+      {
+        "id": "savings-money-order",
+        "category": "savings",
+        "section": "Money orders at a branch",
+        "text": "For Chase Savings, a money order at a branch costs $5 and can have a face value of up to $1,000."
+      }
+    ]
+  },
+  {
+    "id": "agreement",
+    "title": "Deposit account agreement",
+    "product": "Deposit accounts",
+    "url": "https://www.chase.com/content/dam/chase-ux/documents/personal/checking/deposit-account-agreement.pdf",
+    "checked_on": "2027-01-01",
+    "effective_on": "2026-11-15",
+    "passages": [
+      {
+        "id": "deposit-notice",
+        "category": "checking",
+        "section": "p. 8, III.A.1, electronic deposits",
+        "text": "Chase records an electronic deposit on the next statement. Customers can confirm receipt sooner through digital banking, account alerts or a call to Chase."
+      },
+      {
+        "id": "deposit-error",
+        "category": "checking",
+        "section": "p. 8, III.A.1, incorrect electronic deposits",
+        "text": "Chase may deduct a mistaken electronic deposit without conducting an investigation if the originating bank reports that the deposit was an error or meant for someone else."
+      },
+      {
+        "id": "third-party-check",
+        "category": "checking",
+        "section": "p. 8, III.A.4, accepting checks",
+        "text": "Chase can decline a check originally payable to another person or organization, or require verification of the endorsement. Initial acceptance does not guarantee final acceptance."
+      },
+      {
+        "id": "collection-check",
+        "category": "checking",
+        "section": "p. 8, III.A.4, checks sent for collection",
+        "text": "When Chase handles a check on a collection basis, the deposit is credited only after Chase receives payment for the item from the other bank."
+      }
+    ]
+  },
+  {
+    "id": "fees",
+    "title": "Additional banking services and fees",
+    "product": "Personal deposit accounts",
+    "url": "https://www.chase.com/content/dam/chase-ux/documents/personal/checking/ABSF-en.pdf",
+    "checked_on": "2027-01-01",
+    "effective_on": "2026-11-15",
+    "passages": [
+      {
+        "id": "total-deposits",
+        "category": "checking",
+        "section": "p. 3, Total Checking electronic deposits",
+        "text": "For Chase Total Checking’s electronic deposit waiver, qualifying payroll or government payments can count. Deposits by check, cash, wire or Zelle and interest credits do not count toward that test."
+      },
+      {
+        "id": "total-linked",
+        "category": "checking",
+        "section": "p. 3, Total Checking linked balances",
+        "text": "Eligible balances for the Chase Total Checking combined balance test can include Chase Savings and certain CDs. The test excludes 529 plans and donor-advised funds."
+      },
+      {
+        "id": "total-rate",
+        "category": "fees-interest",
+        "section": "p. 3, Total Checking interest",
+        "text": "Chase Total Checking does not earn interest. Its balance requirements for fee waivers do not establish an interest rate."
+      },
+      {
+        "id": "savings-balance",
+        "category": "savings",
+        "section": "p. 8, Chase Savings balance and age tests",
+        "text": "The Chase Savings service fee is waived if the opening balance is at least $300 every day in the statement period. Having an owner younger than 25 qualifies independently.",
+        "related_ids": [
+          "new-account-period"
+        ]
+      },
+      {
+        "id": "savings-links",
+        "category": "savings",
+        "section": "p. 8, Chase Savings linked accounts",
+        "text": "A qualifying primary checking link can waive the Chase Savings monthly fee. Linked personal accounts need a common owner. Chase also allows a link to Chase College Checking enrolled in Overdraft Protection.",
+        "related_ids": [
+          "new-account-period"
+        ]
+      },
+      {
+        "id": "savings-rate",
+        "category": "savings",
+        "section": "p. 8, Chase Savings interest",
+        "text": "For Chase Savings, the rate varies and applies to the collected balance each day. The account rate sheet gives the applicable rate and calculation details."
+      },
+      {
+        "id": "savings-services",
+        "category": "savings",
+        "section": "p. 8, Chase Savings unavailable services",
+        "text": "Chase Savings offers an ATM card but no debit card or check writing. The savings account itself does not support Zelle, Online Bill Pay or Debit Card Coverage."
+      },
+      {
+        "id": "premier-services",
+        "category": "savings",
+        "section": "p. 9, Premier Savings unavailable services",
+        "text": "Chase Premier Savings does not offer check writing, Online Bill Pay or Zelle. A customer cannot assume these checking services are available through a Premier Savings account."
+      },
+      {
+        "id": "new-account-period",
+        "category": "fees-interest",
+        "section": "p. 15, monthly service fee footnote",
+        "text": "For personal accounts covered by Chase’s monthly fee footnote, new and converted accounts receive at least two initial statement periods without that fee. Afterward, waiver eligibility is assessed each statement period."
+      },
+      {
+        "id": "wire-waiver-scope",
+        "category": "fees-interest",
+        "section": "p. 15, footnote 5 on wire pricing",
+        "text": "A Chase wire fee waiver covers the listed transfer fee. An exchange rate spread and processing charges from financial institutions can still affect the proceeds."
+      }
+    ]
+  },
+  {
+    "id": "card",
+    "title": "Adding authorized users",
+    "product": "Personal credit cards",
+    "url": "https://www.chase.com/personal/credit-cards/add-authorized-user",
+    "checked_on": "2027-01-01",
+    "passages": [
+      {
+        "id": "add-user",
+        "category": "credit-cards",
+        "section": "Access and rewards",
+        "text": "A Chase credit cardholder can sign in to add an authorized user. That person receives a card in their name on the same account, and their eligible purchases can earn rewards for the primary cardholder."
+      }
+    ]
+  },
+  {
+    "id": "credituser",
+    "title": "Authorized user responsibilities",
+    "product": "General credit card education",
+    "url": "https://www.chase.com/personal/credit-cards/education/basics/what-is-an-authorized-user-on-a-credit-card",
+    "checked_on": "2027-01-01",
+    "passages": [
+      {
+        "id": "user-responsibility",
+        "category": "credit-cards",
+        "section": "Primary cardholder obligations",
+        "text": "An authorized user can make purchases on a credit card account. The primary cardholder remains responsible for paying the bill on time."
+      },
+      {
+        "id": "user-removal",
+        "category": "credit-cards",
+        "section": "Removing an authorized user",
+        "text": "A primary cardholder can ask the card issuer to remove an authorized user. Some issuers also allow removal through online banking."
+      },
+      {
+        "id": "user-credit-risk",
+        "category": "credit-cards",
+        "section": "Credit history implications",
+        "text": "An authorized user’s credit history can be affected by the primary cardholder’s missed payments or excessive spending. Being added to a credit card account does not guarantee a better credit score."
+      },
+      {
+        "id": "user-limit",
+        "category": "credit-cards",
+        "section": "Setting an authorized user limit",
+        "text": "Separate spending limits for an authorized credit card user depend on whether the issuer supports them. Check the particular card’s available controls before relying on an individual limit."
+      }
+    ]
+  },
+  {
+    "id": "lock",
+    "title": "Mobile credit card controls",
+    "product": "Personal credit cards",
+    "url": "https://www.chase.com/digital/customer-service/helpful-tips/credit-cards/mobile/lock-unlock-card",
+    "checked_on": "2027-01-01",
+    "passages": [
+      {
+        "id": "lock-credit",
+        "category": "credit-cards",
+        "section": "Temporary purchase lock",
+        "text": "To pause purchases on a misplaced Chase credit card, select the card in the mobile app and use the lock switch in account services. The same switch unlocks it.",
+        "related_ids": [
+          "suspected-fraud"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cardlock",
+    "title": "Replacing and renewing cards",
+    "product": "Personal credit and debit cards",
+    "url": "https://www.chase.com/digital/replace-card",
+    "checked_on": "2027-01-01",
+    "passages": [
+      {
+        "id": "replace-mobile",
+        "category": "credit-cards",
+        "section": "Mobile replacement request",
+        "text": "In the Chase mobile app, open the More menu and select card replacement. Choose the card and reason, then confirm the replacement request."
+      },
+      {
+        "id": "replace-web",
+        "category": "credit-cards",
+        "section": "Online replacement request",
+        "text": "On chase.com, sign in and open a checking or credit card account. Find card replacement under More and account services. Select the affected card, provide the reason and confirm."
+      },
+      {
+        "id": "replace-delivery",
+        "category": "credit-cards",
+        "section": "Lost, damaged or nonworking cards",
+        "text": "Chase estimates five to seven business days for a replacement card. If it has not arrived after seven business days, report nonreceipt through the online replacement process or call the number on the statement.",
+        "related_ids": [
+          "missing-delivery"
+        ]
+      },
+      {
+        "id": "renew-credit",
+        "category": "credit-cards",
+        "section": "Expiring credit card",
+        "text": "For an account in good standing, Chase automatically sends a new credit card in the expiration month. If the renewal has not arrived, call the customer service number on the statement or the back of the card."
+      },
+      {
+        "id": "debit-help",
+        "category": "debit-cards",
+        "section": "Debit card help center",
+        "text": "Chase’s debit card help center offers PIN changes and delivery tracking as well as activation and lock controls."
+      }
+    ]
+  },
+  {
+    "id": "refund",
+    "title": "Card refunds and rewards",
+    "product": "General credit card education",
+    "url": "https://www.chase.com/personal/credit-cards/education/basics/how-refunds-and-returns-work-on-credit-cards",
+    "checked_on": "2027-01-01",
+    "passages": [
+      {
+        "id": "refund-method",
+        "category": "disputes-refunds",
+        "section": "How credit card returns work",
+        "text": "For a purchase made by credit card, the retailer typically requires the original card or offers store credit. Cash back at the returns desk should not be assumed."
+      },
+      {
+        "id": "refund-posting",
+        "category": "disputes-refunds",
+        "section": "Refund timing",
+        "text": "A merchant refund can appear in online card activity within days. Chase’s educational guide allows one or two statement cycles for it to appear on a bill. Processing varies by merchant and issuer."
+      },
+      {
+        "id": "refund-balance",
+        "category": "disputes-refunds",
+        "section": "Credit after repayment",
+        "text": "A credit card refund reduces unpaid debt. When the original purchase has already been paid off, the account can show a negative balance that offsets later purchases."
+      },
+      {
+        "id": "refund-rewards",
+        "category": "disputes-refunds",
+        "section": "Points after a return",
+        "text": "Returning a credit card purchase can reverse the rewards earned from it, including bonus points. Redeeming those points before the return can leave a negative rewards balance."
+      },
+      {
+        "id": "refund-international",
+        "category": "disputes-refunds",
+        "section": "International returns",
+        "text": "A refund on an overseas credit card purchase may leave a foreign transaction fee on the account. The outcome depends on the issuer and the card’s fee terms."
+      }
+    ]
+  },
+  {
+    "id": "apr",
+    "title": "Finding a credit card APR",
+    "product": "General credit card education",
+    "url": "https://www.chase.com/personal/credit-cards/education/interest-apr/how-to-check-interest-rate-on-apr",
+    "checked_on": "2027-01-01",
+    "passages": [
+      {
+        "id": "find-apr",
+        "category": "fees-interest",
+        "section": "Rate on the statement",
+        "text": "A credit card’s annual percentage rate is typically in the interest calculation table near the end of the statement. The card agreement, online account or issuer can also provide the rate."
+      },
+      {
+        "id": "variable-apr",
+        "category": "fees-interest",
+        "section": "Fixed and variable rates",
+        "text": "A variable credit card APR can move with a benchmark such as the prime rate. The statement’s rate table may use a V to identify a variable rate and an F for a fixed rate."
+      },
+      {
+        "id": "year-interest",
+        "category": "fees-interest",
+        "section": "Year-to-date totals",
+        "text": "The year-to-date section of a credit card statement can help track cumulative interest and fees without manually adding each month’s charges."
+      }
+    ]
+  },
+  {
+    "id": "accrue",
+    "title": "Interest on carried balances",
+    "product": "General credit card education",
+    "url": "https://www.chase.com/personal/credit-cards/education/interest-apr/when-does-interest-start-to-accrue-on-credit-card",
+    "checked_on": "2027-01-01",
+    "passages": [
+      {
+        "id": "minimum-interest",
+        "category": "fees-interest",
+        "section": "Minimum payments",
+        "text": "Making the minimum credit card payment by the due date may still leave a balance that earns interest. A temporary zero-percent rate can change that outcome for covered balances.",
+        "related_ids": [
+          "promo-end"
+        ]
+      },
+      {
+        "id": "promo-end",
+        "category": "fees-interest",
+        "section": "Introductory APR",
+        "text": "A zero-percent credit card promotion applies for a limited term. When that term ends, a remaining covered balance can begin accruing interest at the subsequent rate."
+      },
+      {
+        "id": "daily-accrual",
+        "category": "fees-interest",
+        "section": "Daily versus monthly charges",
+        "text": "Interest on a carried credit card balance can accumulate daily even though the finance charge appears monthly. In the daily compounding example Chase describes, accrued interest increases the next day’s balance."
+      },
+      {
+        "id": "residual-interest",
+        "category": "fees-interest",
+        "section": "Interest after a payoff",
+        "text": "After carrying a balance, a cardholder may see interest on the next bill even after paying the prior statement balance. This can reflect interest earned between the statement date and payment date."
+      }
+    ]
+  },
+  {
+    "id": "atm",
+    "title": "Chase ATMs and cardless access",
+    "product": "Consumer debit cards and Chase ATMs",
+    "url": "https://www.chase.com/digital/atms",
+    "checked_on": "2027-01-01",
+    "passages": [
+      {
+        "id": "atm-wallet",
+        "category": "debit-cards",
+        "section": "Cardless access eligibility",
+        "text": "Chase identifies consumer debit cards other than the CPC Privileges card as eligible for cardless ATM use. Add the eligible card to Apple Pay, Google Wallet or Samsung Wallet on a compatible phone or watch.",
+        "related_ids": [
+          "atm-pin"
+        ]
+      },
+      {
+        "id": "atm-pin",
+        "category": "debit-cards",
+        "section": "Using contactless access",
+        "text": "At a Chase ATM with contactless access, select the eligible debit card in the wallet and tap the device at the reader. Device authentication may be required, and the ATM still asks for the card’s PIN."
+      },
+      {
+        "id": "atm-limit",
+        "category": "debit-cards",
+        "section": "Cardless withdrawal limits",
+        "text": "Switching from the physical debit card to a digital wallet at a Chase ATM does not change the withdrawal limit or the available transaction types."
+      },
+      {
+        "id": "atm-preferences",
+        "category": "debit-cards",
+        "section": "Personalizing the ATM",
+        "text": "Chase ATM preferences include receipt handling, the quick cash amount, displayed accounts and preferred bill denominations. These can be adjusted at a Chase ATM, online or in the mobile app."
+      },
+      {
+        "id": "atm-help",
+        "category": "debit-cards",
+        "section": "After-hours deposit help",
+        "text": "If a check deposit at a Chase ATM needs assistance after the branch closes, Chase directs customers to the service number displayed on that ATM."
+      },
+      {
+        "id": "atm-deposit",
+        "category": "checking",
+        "section": "ATM deposit availability",
+        "text": "Most Chase ATMs take both checks and cash around the clock. A check balance becoming available for withdrawal is not proof the check cleared. A deposited item can still be returned unpaid."
+      },
+      {
+        "id": "atm-payment",
+        "category": "payments",
+        "section": "Bills payable at selected ATMs",
+        "text": "Selected Chase ATMs accept payments toward Chase credit cards, mortgages and home equity bills. The payment can come from cash or a Chase checking or savings account."
+      }
+    ]
+  },
+  {
+    "id": "atmdebit",
+    "title": "Debit Card Coverage and exceptions",
+    "product": "Eligible personal checking accounts",
+    "url": "https://www.chase.com/personal/checking/overdraft-services/debit-card-coverage",
+    "checked_on": "2027-01-01",
+    "passages": [
+      {
+        "id": "coverage-choice",
+        "category": "debit-cards",
+        "section": "Everyday debit card transactions",
+        "text": "Chase Debit Card Coverage applies to everyday debit purchases. With insufficient funds and no adequate backup, declining coverage means the purchase is declined without an overdraft fee. Opting in lets Chase decide whether to pay, with possible fees.",
+        "related_ids": [
+          "coverage-exclusions",
+          "coverage-exceptions",
+          "coverage-backup"
+        ]
+      },
+      {
+        "id": "coverage-exclusions",
+        "category": "debit-cards",
+        "section": "Eligibility for coverage",
+        "text": "Chase lists High School Checking, Secure Checking and First Checking as ineligible for Debit Card Coverage on everyday debit purchases."
+      },
+      {
+        "id": "coverage-backup",
+        "category": "debit-cards",
+        "section": "Linked savings takes precedence",
+        "text": "When Chase Overdraft Protection is active and the linked backup account has sufficient funds, Chase uses those funds regardless of the customer’s Debit Card Coverage selection."
+      },
+      {
+        "id": "coverage-exceptions",
+        "category": "fees-interest",
+        "section": "When an overdraft fee is waived",
+        "text": "Chase’s Debit Card Coverage guide excludes declined purchases, transactions of $5 or less and debit purchases authorized while sufficient funds were available from overdraft fees."
+      }
+    ]
+  },
+  {
+    "id": "paymentchange",
+    "title": "Editing automatic card payments",
+    "product": "Personal credit cards",
+    "url": "https://www.chase.com/digital/customer-service/helpful-tips/credit-cards/mobile/change-autopay",
+    "checked_on": "2027-01-01",
+    "passages": [
+      {
+        "id": "autopay-edit",
+        "category": "payments",
+        "section": "Managing a scheduled payment plan",
+        "text": "In the Chase app, open the card details and manage automatic payments. Use the edit option to change the funding account or amount, or disable autopay. Review and confirm the update."
+      }
+    ]
+  },
+  {
+    "id": "bill",
+    "title": "Online Bill Pay and electronic bills",
+    "product": "Personal Online Bill Pay",
+    "url": "https://www.chase.com/digital/online-bill-pay",
+    "checked_on": "2027-01-01",
+    "passages": [
+      {
+        "id": "bill-payee",
+        "category": "payments",
+        "section": "Adding and managing payees",
+        "text": "In Chase Online Bill Pay, first add the person or organization to pay through the payment and transfer area. Existing recipient information can be edited in payee management."
+      },
+      {
+        "id": "bill-schedule",
+        "category": "payments",
+        "section": "Scheduling a bill",
+        "text": "For a Chase bill payment, choose the payee, amount, funding account and either a send date or delivery date. After confirming the instructions, the payment confirmation offers a receipt."
+      },
+      {
+        "id": "bill-delivery",
+        "category": "payments",
+        "section": "Delivery methods",
+        "text": "Chase Bill Pay estimates one to two days for electronic delivery and five days for a mailed check. The payee determines the method. Eligible Chase payees can receive same-day payment when scheduled before the cutoff."
+      },
+      {
+        "id": "bill-repeat",
+        "category": "payments",
+        "section": "Recurring payments",
+        "text": "To automate a recurring bill through chase.com, add the payee first. In payment activity, open the automatic payments area for Bill Pay and create a schedule."
+      },
+      {
+        "id": "bill-ebill",
+        "category": "payments",
+        "section": "Electronic bill enrollment",
+        "text": "An eBill delivers a participating company’s monthly statement through Chase. After enrolling in Online Bill Pay, check the scheduling screen for eligible payees and enroll each one separately."
+      },
+      {
+        "id": "bill-price",
+        "category": "fees-interest",
+        "section": "Cost of the service",
+        "text": "Chase does not charge an additional fee for personal Online Bill Pay. Customers can use it for household bills or payments to individuals."
+      }
+    ]
+  },
+  {
+    "id": "wire",
+    "title": "Personal wire transfers",
+    "product": "Personal wire transfers",
+    "url": "https://www.chase.com/digital/wire-transfer/faqs",
+    "checked_on": "2027-01-01",
+    "passages": [
+      {
+        "id": "wire-limit",
+        "category": "transfers",
+        "section": "Online wire limits",
+        "text": "For an online Chase wire, both available funds and the bank’s limit constrain the amount. After enrollment the daily limit appears before adding a recipient."
+      },
+      {
+        "id": "wire-status",
+        "category": "transfers",
+        "section": "Tracking an outgoing wire online",
+        "text": "To check a sent wire on chase.com, sign in and open the wires and global transfers area under payments and transfers. Look in payment activity for the outgoing wire."
+      },
+      {
+        "id": "wire-domestic-cancel",
+        "category": "transfers",
+        "section": "Domestic cancellation window",
+        "text": "Chase does not offer cancellation for same-day domestic wires. A future-dated domestic wire can be canceled through 11:59 p.m. Eastern on the day before its scheduled send date.",
+        "related_ids": [
+          "wire-fraud"
+        ]
+      },
+      {
+        "id": "wire-international-cancel",
+        "category": "transfers",
+        "section": "Personal international cancellation",
+        "text": "Chase describes a 30-minute cancellation window after authorization for a personal international wire. Check wire activity for the cancel action. Recovery after the wire has been sent is unlikely.",
+        "related_ids": [
+          "wire-fraud"
+        ]
+      },
+      {
+        "id": "wire-wrong-recipient",
+        "category": "transfers",
+        "section": "Incorrect destination",
+        "text": "For a wire sent to the wrong account, check Chase wire activity immediately for a cancellation option. If none appears, call Chase. A return of funds is not assured.",
+        "related_ids": [
+          "wire-fraud",
+          "wire-domestic-cancel",
+          "wire-international-cancel"
+        ]
+      },
+      {
+        "id": "wire-return-reasons",
+        "category": "transfers",
+        "section": "Reasons for a returned wire",
+        "text": "Recipient information that conflicts with bank records can cause a wire to be returned. Another cause is missing destination-specific information such as the payment purpose."
+      },
+      {
+        "id": "wire-return-value",
+        "category": "transfers",
+        "section": "Shortfall on a returned wire",
+        "text": "A returned wire may be smaller than the original amount because a receiving or intermediary bank took fees, or because the currency conversion rate changed."
+      },
+      {
+        "id": "wire-rate",
+        "category": "transfers",
+        "section": "Foreign exchange quote",
+        "text": "Chase displays a currency quote before authorization of a foreign exchange wire. A 30-minute countdown shows when the quote will be replaced. Chase applies the exchange rate when the transfer is submitted."
+      },
+      {
+        "id": "wire-iban",
+        "category": "transfers",
+        "section": "International account identifiers",
+        "text": "An IBAN identifies an account at a bank that uses that system. Chase does not use IBANs for its US accounts. Its international incoming wire instructions instead use a bank SWIFT code and account number."
+      },
+      {
+        "id": "wire-arrival",
+        "category": "transfers",
+        "section": "Incoming transfer timing",
+        "text": "An incoming wire may take up to 24 hours to appear after reaching Chase. For a missing wire, verify that the sender sent it and then contact Chase."
+      },
+      {
+        "id": "wire-fraud",
+        "category": "fraud-security",
+        "section": "Suspected wire scam",
+        "text": "A Chase customer who suspects a wire scam should call Chase immediately to file a claim. The ability to recover a completed wire is limited."
+      }
+    ]
+  },
+  {
+    "id": "mobile",
+    "title": "Mobile check deposits",
+    "product": "Checking and savings accounts",
+    "url": "https://www.chase.com/digital/mobile-deposits",
+    "checked_on": "2027-01-01",
+    "passages": [
+      {
+        "id": "mobile-check",
+        "category": "checking",
+        "section": "Submitting a mobile deposit",
+        "text": "For Chase QuickDeposit, sign the back of the check and add “For electronic deposit only at Chase”. Select the receiving account, enter the amount and photograph both sides in the app. Review the details before submitting.",
+        "related_ids": [
+          "mobile-review",
+          "mobile-cutoff"
+        ]
+      },
+      {
+        "id": "mobile-cutoff",
+        "category": "checking",
+        "section": "Availability and cutoff",
+        "text": "Funds from a mobile check submitted to Chase checking or savings before 11 p.m. Eastern on a business day are generally available the next business day. Later or nonbusiness-day submissions enter processing the next business day. Review can delay availability."
+      },
+      {
+        "id": "mobile-review",
+        "category": "checking",
+        "section": "Deposit notices",
+        "text": "Chase QuickDeposit sends separate emails for receipt and acceptance. A rejected check prompts an email explaining the decision. Chase also emails customers when review delays availability."
+      }
+    ]
+  },
+  {
+    "id": "direct",
+    "title": "Direct deposit setup",
+    "product": "Personal checking accounts",
+    "url": "https://www.chase.com/digital/direct-deposit",
+    "checked_on": "2027-01-01",
+    "passages": [
+      {
+        "id": "direct-form",
+        "category": "checking",
+        "section": "Getting a prefilled form",
+        "text": "Select the receiving Chase checking account. The direct deposit form is accessible under account management in the mobile app or account services on the website. The form can be downloaded, printed or sent to the employer."
+      },
+      {
+        "id": "direct-start",
+        "category": "checking",
+        "section": "Payroll activation",
+        "text": "Chase says direct deposit commonly takes up to two payroll cycles to begin. The employer determines the actual start date. Confirm each deposit in account activity or on the statement."
+      }
+    ]
+  },
+  {
+    "id": "safety",
+    "title": "Identifying suspicious email",
+    "product": "Personal account security",
+    "url": "https://www.chase.com/digital/resources/privacy-security/security/suspicious-emails",
+    "checked_on": "2027-01-01",
+    "passages": [
+      {
+        "id": "phishing-email",
+        "category": "fraud-security",
+        "section": "Recognizing and forwarding suspected impersonation",
+        "text": "Errors in a message or an unexpected attachment may suggest a fake Chase email. Even polished messages can be fraudulent. Chase accepts suspected impersonation emails at phishing@chase.com."
+      },
+      {
+        "id": "phishing-secrets",
+        "category": "fraud-security",
+        "section": "Requests for login details",
+        "text": "Chase says it will not solicit confidential credentials such as a password or PIN by email, text or an unsolicited phone call. An account holder initiating a call for help is a different situation."
+      }
+    ]
+  },
+  {
+    "id": "security",
+    "title": "Account security and scam prevention",
+    "product": "Personal account security",
+    "url": "https://www.chase.com/digital/resources/privacy-security/security/how-you-can-protect",
+    "checked_on": "2027-01-01",
+    "passages": [
+      {
+        "id": "ai-privacy",
+        "category": "fraud-security",
+        "section": "AI and financial data",
+        "text": "Chase warns against putting bank statements, account identifiers, Social Security numbers or sign-in credentials into AI tools. Granting account access could allow a tool to act on the customer’s behalf."
+      },
+      {
+        "id": "connected-apps",
+        "category": "account-management",
+        "section": "Third-party connections",
+        "text": "Chase’s Security and Privacy Center lets a customer review connected applications and withdraw an app’s permission to access financial data."
+      },
+      {
+        "id": "trusted-device",
+        "category": "fraud-security",
+        "section": "Verified smartphone",
+        "text": "A Chase trusted device is a smartphone verified through the bank’s mobile app. This verification adds a check against another person accessing the account with stolen information."
+      },
+      {
+        "id": "passkey",
+        "category": "fraud-security",
+        "section": "Passkey sign-in",
+        "text": "With a Chase passkey, the customer signs in using the device’s face recognition, fingerprint reader or device passcode. The passkey replaces the typed account password for that sign-in."
+      },
+      {
+        "id": "browser-verification",
+        "category": "fraud-security",
+        "section": "Browser sign-in safeguards",
+        "text": "Chase allows two-step verification on every browser sign-in. In the security settings, enable the extra sign-in check and choose whether email should be offered for one-time codes."
+      },
+      {
+        "id": "mobile-verification",
+        "category": "fraud-security",
+        "section": "Extra verification for the app",
+        "text": "An additional verification setting for the Chase mobile app asks the customer to confirm identity with the phone’s screen lock or passcode as a second step during sign-in."
+      },
+      {
+        "id": "fake-check",
+        "category": "fraud-security",
+        "section": "Overpayment scams",
+        "text": "In an overpayment scam, the sender supplies a bad check and requests a refund of the excess. The check may fail weeks later, leaving the recipient responsible for money already sent back."
+      },
+      {
+        "id": "scam-response",
+        "category": "fraud-security",
+        "section": "Responding to a suspected scam",
+        "text": "End contact with a suspected scammer. Avoid replying, following links or opening files. If money or personal details have been shared, reach Chase immediately through the phone number on the card or statement."
+      },
+      {
+        "id": "trusted-contact",
+        "category": "account-management",
+        "section": "Role of a trusted contact",
+        "text": "Chase may call a designated trusted contact about unusual activity when it cannot reach the account holder. Designation alone grants no account access, decision authority, ownership or beneficiary rights. The contact need not bank with Chase."
+      }
+    ]
+  },
+  {
+    "id": "alert",
+    "title": "Choosing and managing account alerts",
+    "product": "Personal account alerts",
+    "url": "https://www.chase.com/personal/mobile-online-banking/login-alerts",
+    "checked_on": "2027-01-01",
+    "passages": [
+      {
+        "id": "alerts-enrollment",
+        "category": "account-management",
+        "section": "Selecting alerts per account",
+        "text": "To enroll in Chase notifications, open the alert choices in profile settings. Select alerts for the current account and repeat for each additional account. Available events vary by account."
+      },
+      {
+        "id": "alerts-delivery",
+        "category": "account-management",
+        "section": "Delivery preferences",
+        "text": "Chase offers text, email and push alerts. To change the address or number used for alerts, edit the delivery preferences. General contact details have separate email and phone settings."
+      },
+      {
+        "id": "alerts-pause",
+        "category": "account-management",
+        "section": "Pausing or stopping alerts",
+        "text": "For a temporary break from Chase account alerts, specify start and end dates in the pause settings. To discontinue optional account alerts, use the stop-all option in the alert selection screen."
+      },
+      {
+        "id": "alerts-timing",
+        "category": "fraud-security",
+        "section": "Timing and automatic fraud alerts",
+        "text": "Chase sends fraud alerts automatically when unusual activity is detected. Optional account alerts can arrive immediately or after business-day processing, and delivery can be delayed."
+      }
+    ]
+  },
+  {
+    "id": "stmt",
+    "title": "Paperless statements and documents",
+    "product": "Eligible personal accounts",
+    "url": "https://www.chase.com/personal/mobile-online-banking/login-paperless",
+    "checked_on": "2027-01-01",
+    "passages": [
+      {
+        "id": "paperless-start",
+        "category": "account-management",
+        "section": "Selecting accounts and delivery method",
+        "text": "In Chase profile settings, open account settings and select paperless delivery for each eligible account. Save the selection. Paper statements may continue to arrive for about a month after enrollment."
+      },
+      {
+        "id": "statement-history",
+        "category": "account-management",
+        "section": "Available history",
+        "text": "Chase offers digital access to as much as seven years of statements. The available history depends on the type of account."
+      },
+      {
+        "id": "statement-web",
+        "category": "account-management",
+        "section": "Viewing statements on the website",
+        "text": "On chase.com, use the main menu to open statements and documents. Select the account and year, then open or save the individual statement."
+      },
+      {
+        "id": "statement-app",
+        "category": "account-management",
+        "section": "Viewing statements on mobile",
+        "text": "In the Chase app, open the document manager in profile settings. Under statements, choose the account, year and statement to view the PDF."
+      },
+      {
+        "id": "paperless-stop",
+        "category": "account-management",
+        "section": "Switching back to printed statements",
+        "text": "To resume mailed Chase statements, clear the paperless selection for the desired document types in account settings and save. Preferences can be changed on the website or in the app."
+      }
+    ]
+  },
+  {
+    "id": "overdraft",
+    "title": "Overdrafts and backup accounts",
+    "product": "Personal checking accounts",
+    "url": "https://www.chase.com/personal/checking/overdraft-services/faqs",
+    "checked_on": "2027-01-01",
+    "passages": [
+      {
+        "id": "overdraft-posting",
+        "category": "checking",
+        "section": "Nightly account processing",
+        "text": "Chase determines whether funds cover a transaction during nightly processing. It credits deposits, accounts for unavailable funds and holds, then subtracts presented debits. Purchases that have yet to appear as pending can affect the result."
+      },
+      {
+        "id": "overdraft-backup",
+        "category": "checking",
+        "section": "Overdraft Protection transfers",
+        "text": "Chase Overdraft Protection links eligible checking to a savings account. If the savings account can cover the shortage, the transfer is for the amount needed to cover the transaction."
+      },
+      {
+        "id": "overdraft-atm",
+        "category": "debit-cards",
+        "section": "Cash withdrawal eligibility",
+        "text": "Chase Debit Card Coverage does not pay for an ATM cash withdrawal. If funds in checking and available linked overdraft savings are insufficient, the ATM withdrawal is declined."
+      },
+      {
+        "id": "overdraft-alert",
+        "category": "account-management",
+        "section": "Balance and overdraft notices",
+        "text": "Chase offers alerts for an overdrawn balance or a balance below a threshold the customer sets. These alerts can arrive by email, text or push notification."
+      },
+      {
+        "id": "assist-cutoff",
+        "category": "checking",
+        "section": "Overdraft Assist deadline and transfer timing",
+        "text": "For an account eligible for Chase Overdraft Assist that ends a business day more than $50 overdrawn, deposit or transfer funds by 11 p.m. Eastern the next business day to reduce the closing shortfall to $50 or less. A transfer from another bank may arrive too late.",
+        "related_ids": [
+          "overdraft-posting"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sav",
+    "title": "Premier Savings account charges",
+    "product": "Chase Premier Savings",
+    "url": "https://www.chase.com/personal/fees/premier-savings",
+    "checked_on": "2027-01-01",
+    "passages": [
+      {
+        "id": "premier-waiver",
+        "category": "savings",
+        "section": "Monthly service fee",
+        "text": "Chase Premier Savings has a standard $25 monthly service fee. A qualifying checking link or at least $15,000 at the start of every day during the statement period can waive it.",
+        "related_ids": [
+          "new-account-period"
+        ]
+      },
+      {
+        "id": "premier-atm",
+        "category": "fees-interest",
+        "section": "ATM withdrawals",
+        "text": "Chase Premier Savings has no Chase fee for non-Chase ATM use. The ATM owner can still charge a surcharge, and withdrawals in other currencies can incur an exchange adjustment."
+      },
+      {
+        "id": "premier-wires",
+        "category": "savings",
+        "section": "Charges by wire direction",
+        "text": "Chase Premier Savings lists no incoming wire fee. For a banker-assisted outgoing wire, Chase lists $35 to a US bank account and $50 to an account abroad.",
+        "related_ids": [
+          "wire-waiver-scope"
+        ]
+      }
+    ]
+  }
+]
